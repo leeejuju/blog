@@ -27,4 +27,5 @@ section: engineering
 用户发起请求-> 选择orchestrator -> 创建Agent运行事件接口创建AgentRunEvent -> 把事件写入AgentEvent表,标记为start，输入的消息进行入msg库 -> 事件ID返回前端存储起来，-> push agent event id,进入异步任务队列 -> 队列收到agent启动的id后，触发agent的消息生成函数 -> 消息生成函数以langchain的规定的事件类型返回消息-> 返回的消息write到redis队列 -> 前端持有本次运行的event_idSSE轮询监听消息信道->拿到结果渲染。
 ```
 
-
+## 扩展问题
+当

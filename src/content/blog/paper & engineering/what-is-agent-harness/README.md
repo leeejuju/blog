@@ -15,8 +15,6 @@ Anthropic 同样出了两篇文章
 
 但是整篇文章重点讲述了 harness 工程中影像，而未解释harness本身，通过什么组织架构或者方式实现了 All Written by codex
 
-
-
 ## Agent Harness 的定义：Agent 的运行时容器
 
 ## Harness 的组成：Tool 注入、Middleware 链、Backend 绑定
