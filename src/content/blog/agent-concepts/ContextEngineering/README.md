@@ -1,6 +1,6 @@
 ---
 title: "上下文工程：管理 Agent 的认知边界"
-description: "上下文窗口管理、信息密度优化与长对话状态维护的策略与工程方法"
+description: "上下文窗口对于Agent执行和Harness的影像"
 pubDate: 2026-06-26
 section: agent-concepts
 categories:
