@@ -7,11 +7,12 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import TableOfContents from '../components/TableOfContents.astro';
-import { SECTIONS, SITE_TITLE } from '../consts';
+import { SECTIONS, SITE_AUTHOR, SITE_TITLE } from '../consts';
 
 interface Props {
   title: string;
   description: string;
+  author?: string;
   pubDate: Date;
   updatedDate?: Date;
   heroImage?: ImageMetadata;
@@ -23,6 +24,7 @@ interface Props {
 const {
   title,
   description,
+  author = SITE_AUTHOR,
   pubDate,
   updatedDate,
   heroImage,
@@ -62,6 +64,7 @@ const currentSection = SECTIONS.find(
               <p class="post-description">{description}</p>
             )}
             <div class="post-meta">
+              <span class="post-author">作者 {author}</span>
               <FormattedDate date={pubDate} />
               {updatedDate && (
                 <span>
