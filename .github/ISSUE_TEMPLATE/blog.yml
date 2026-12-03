@@ -1,0 +1,48 @@
+name: 写博客
+description: 用 Markdown 写文章，添加 blog 标签后自动发布到 leejuju.me
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue 标题就是文章标题。填完后提交，再添加 `blog` 标签即可发布。
+        修改已发布 Issue 会更新文章；移除 `blog` 标签会下架，关闭 Issue 只归档。
+        当前仓库是公开的，未添加标签的 Issue 也会公开显示在 GitHub。
+  - type: input
+    id: description
+    attributes:
+      label: 摘要
+      description: 显示在博客列表中的简短介绍。
+      placeholder: 这篇文章讲了什么？
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: 分类
+      options:
+        - Framework
+        - Paper & Engineering
+        - RAG
+        - Memory
+        - Evaluation & Observability
+        - Infra
+        - Agent Concepts
+    validations:
+      required: true
+  - type: input
+    id: categories
+    attributes:
+      label: 标签
+      description: 可选，用逗号分隔。
+      placeholder: LangChain, Agent, RAG
+  - type: textarea
+    id: content
+    attributes:
+      label: 正文
+      description: 支持 Markdown、图片、代码块和表格。可直接拖入图片或粘贴截图。
+      placeholder: |
+        ## 开始写作
+
+        在这里写正文，可以直接拖入图片。
+    validations:
+      required: true
