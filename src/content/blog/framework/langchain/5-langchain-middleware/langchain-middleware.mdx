@@ -33,7 +33,7 @@ Middleware 是 LangChain 在 2025 年 10 月大改版以后一个特别重要的
 
 ## wrap tool call 的组合
 
-```python
+````python
 def _chain_async_tool_call_wrappers(
     wrappers: Sequence[
         Callable[
@@ -96,7 +96,7 @@ def _chain_async_tool_call_wrappers(
         result = compose_two(wrapper, result)
 
     return result
-```
+````
 
 这里介绍一个比较有特点的方法，就是我之前提过的"倒序执行"。
 
@@ -112,18 +112,18 @@ def _chain_async_tool_call_wrappers(
 
 具体看这里：
 
-```python
+````python
 # Chain all wrappers: first -> second -> ... -> last
 result = wrappers[-1]
 for wrapper in reversed(wrappers[:-1]):
     result = compose_two(wrapper, result)
-```
+````
 
 compose two的两个参数都是具体的 awarp_tool_call的
 
 ## before/after agent/model 的抽取
 
-```python
+````python
 # before/after agent/model
 middleware_w_before_agent = [
     m
@@ -149,13 +149,13 @@ middleware_w_after_agent = [
     if m.__class__.after_agent is not AgentMiddleware.after_agent
     or m.__class__.aafter_agent is not AgentMiddleware.aafter_agent
 ]
-```
+````
 
 ps: 这下子我就想起来了，之前看到的所谓 middleware 执行的顺序问题，是先顺序后倒序出处是那里了，不过有偏差罢了
 
 ## wrap model call 的抽取
 
-```python
+````python
 if middleware_w_awrap_model_call:
     async_handlers = [
         traceable(name=f"{m.name}.awrap_model_call", process_inputs=_scrub_inputs)(
@@ -164,7 +164,7 @@ if middleware_w_awrap_model_call:
         for m in middleware_w_awrap_model_call
     ]
     awrap_model_call_handler = _chain_async_model_call_handlers(async_handlers)
-```
+````
 
 model call 和 toolcall由于贯穿他们各自的执行周期，所以也是单独抽取出来的
 
@@ -172,12 +172,12 @@ model call 和 toolcall由于贯穿他们各自的执行周期，所以也是单
 
 和tool一致，从当前的agent 抽取工具后遍历中间件抽取所有的内容
 
-```python
+````python
 state_schemas: set[type] = {m.state_schema for m in middleware}
 # Use provided state_schema if available, otherwise use base AgentState
 base_state = state_schema if state_schema is not None else AgentState
 state_schemas.add(base_state)
-```
+````
 
 resolved_state_schema, input_schema, output_schema = _resolve_schemas(state_schemas)
 
@@ -210,7 +210,7 @@ for hints in schema_hints.values():
 
 完事以上准备好了以后
 
-```python
+````python
 graph: StateGraph[
     AgentState[ResponseT], ContextT, _InputAgentState, _OutputAgentState[ResponseT]
 ] = StateGraph(
@@ -219,7 +219,7 @@ graph: StateGraph[
     output_schema=output_schema,
     context_schema=context_schema,
 )
-```
+````
 
 直接就将所有的状态打包好开始构造初始的图
 
@@ -306,7 +306,7 @@ LoopX 那个给了一个判断条件，就是 _make_model_to_model_edge 。他�
 
 以上说的是有 Tool 节点的情况。它后边又分了几个不同的状态：
 
-```python
+````python
 elif len(structured_output_tools) > 0:
     graph.add_conditional_edges(
         loop_exit_node,
@@ -319,7 +319,7 @@ elif len(structured_output_tools) > 0:
         ),
         [loop_entry_node, exit_node],
     )
-```
+````
 
 主要这个问题在于，他可能没有给 agent 提供工具，但我又规定了需要一些结构化的输出格式，所以他就这样规定了一下
 
@@ -327,7 +327,7 @@ elif len(structured_output_tools) > 0:
 
 ## before agent / before model 的边
 
-```python
+````python
 else:
     _add_middleware_edge(
         graph,
@@ -379,7 +379,7 @@ if middleware_w_before_model:
         end_destination=exit_node,
         can_jump_to=_get_can_jump_to(middleware_w_before_model[-1], "before_model"),
     )
-```
+````
 
 以上则是，串联 before-agent , before-model的各边
 
@@ -389,7 +389,7 @@ if middleware_w_before_model:
 
 ## after model / after agent 的边
 
-```python
+````python
 # Add after_model middleware edges
 if middleware_w_after_model:
     graph.add_edge("model", f"{middleware_w_after_model[-1].name}.after_model")
@@ -431,7 +431,7 @@ if middleware_w_after_agent:
         end_destination=exit_node,
         can_jump_to=_get_can_jump_to(middleware_w_after_agent[0], "after_agent"),
     )
-```
+````
 
 这里就是之前提过的倒排序执行
 
@@ -439,9 +439,9 @@ if middleware_w_after_agent:
 
 因为他设计 after系的执行的时候
 
-```python
+````python
 for idx in range(len(middleware_w_after_model) - 1, 0, -1):
-```
+````
 
 逆向进行
 
@@ -486,7 +486,7 @@ for idx in range(len(middleware_w_after_model) - 1, 0, -1):
 
 这里直接看一个就行了，逻辑是一样的
 
-```python
+````python
 def before_agent(
     func: _CallableWithStateAndRuntime[StateT, ContextT] | None = None,
     *,
@@ -660,7 +660,7 @@ def before_agent(
         return decorator(func)
     return decorator
 
-```
+````
 
 他会在你使用单注解的时候，用 func name 创建一个， 方便调试估计
 
@@ -719,8 +719,8 @@ cc 和 codex 让你 yes 的就是 HIL
 
 cc 里是这么搞的
 
-```text
-```
+````text
+````
 
 HumanInTheLoopMiddleware 提供了一个 interrupt_on 参数， 类型是 dict[str, bool] 以及 dict[str, InterruptOnConfig]
 
@@ -735,7 +735,7 @@ HumanInTheLoopMiddleware 提供了一个 interrupt_on 参数， 类型是 dict[s
 那么要问了，最核心的打断是怎么实现的
 
 ### interrupt
-```python
+````python
 def interrupt(value: Any) -> Any:
     """Interrupt the graph with a resumable exception from within a node.
 
@@ -860,7 +860,7 @@ def interrupt(value: Any) -> Any:
             ),
         )
     )
-```
+````
 
 interrupt 可以接受任意的类型，说明会有很多种的打断方式
 
@@ -881,7 +881,7 @@ both thread-level and run-level call counting with configurable exit behaviors.
 这是个监测中间件，检测 agent 执行周期内模型调用次数，并且次数到达上线后就断掉，同时支持 对话级别和运行级别的退出/终止机制
 
 同时规定了当前中间件的隔离状态
-```python
+````python
 class ModelCallLimitState(AgentState[ResponseT]):
     """State schema for `ModelCallLimitMiddleware`.
 
@@ -893,11 +893,11 @@ class ModelCallLimitState(AgentState[ResponseT]):
 
     thread_model_call_count: NotRequired[Annotated[int, PrivateStateAttr]]
     run_model_call_count: NotRequired[Annotated[int, UntrackedValue, PrivateStateAttr]]
-```
+````
 以上是刚才提到的俩参数， 单 thread（chat） 的调用模型次数, 第二个是单次 run 启用的模型次数
 
 
-```python
+````python
 def __init__(
         self,
         *,
@@ -905,11 +905,11 @@ def __init__(
         run_limit: int | None = None,
         exit_behavior: Literal["end", "error"] = "end",
     )
-```
+````
 
 除了chat级别以及 单次运行的生命周期的 model call 限制， 还有还提供了 end 和 error 两种机制，估计也是为了方便
 
-```python
+````python
     @hook_config(can_jump_to=["end"])
     @override
     def before_model(
@@ -955,7 +955,7 @@ def __init__(
                 return {"jump_to": "end", "messages": [limit_ai_message]}
 
         return None
-```
+````
 
 同时加了钩子函数 hook config 这个单纯给所有函数添加了个属性 即 can jump to
 这一点就遵循 graph 构建时的 exit 路径，有 end 就走 end, 没有 end 就走 aftermodel
@@ -965,7 +965,7 @@ def __init__(
 
 ![ModelFallbackMiddleware 备用模型切换流程](image/model-fallback-middleware.png)
 
-```text
+````text
 """
 Automatic fallback to alternative models on errors.
 
@@ -978,20 +978,20 @@ success or all models exhausted. Primary model specified in `create_agent`.
 
 
 """
-```
+````
 
-```python
+````python
 first_model: str | BaseChatModel,
 *additional_models: str | BaseChatModel, 这个也没有什么好说的
-```
+````
 
 ## model_retry.py
 
 ![ModelRetryMiddleware 指数退避重试流程](image/model-retry-middleware.png)
 
-```text
+````text
  """Middleware that automatically retries failed model calls with configurable backoff.Supports retrying on specific exceptions and exponential backoff.
-```
+````
 
 
 这玩意儿是说 ModelRetryMiddleware，这是一个重试中间件。
@@ -1002,7 +1002,7 @@ first_model: str | BaseChatModel,
 2. 在指定的回调时间里，不断退避的时间 这种两个进行重 call
 
 
-```python
+````python
 def __init__(
     self,
     *,
@@ -1014,7 +1014,7 @@ def __init__(
     max_delay: float = 60.0,
     jitter: bool = True,
 ) -> None:
-```
+````
 
 提供了很多个参数，对于它的重试机制，其实有点意思。
 
@@ -1077,13 +1077,13 @@ calculate_delay然后他又看了一下 calculate_delay 函数。这个函数的
 
 为了防止延迟过长，计算结果不能超过 max_delay 设定的 60 秒。
 
-```python
+````python
 if jitter and delay > 0:
         jitter_amount = delay * 0.25  # ±25% jitter
         delay += random.uniform(-jitter_amount, jitter_amount)  # noqa: S311
         # Ensure delay is not negative after jitter
         delay = max(0, delay)
-```
+````
 
 看了一下，它这个比较有意思：在当前存在 jitter 和 delay 的时候，它会先算一下当前 delay 的 25% 是多少，然后在 25% 的范围内对 delay 进行调整（可能增加也可能减少），最终返回的还是那个 delay
 
@@ -1143,7 +1143,7 @@ NEXT STEPS：离着完成任务还有几步？下一步要干啥
 
 harness 的 cc, codex这种任务来说也是不太够的，下面我会说下 cc 是如何去 compat 上下文的
 
-```python
+````python
 DEFAULT_SUMMARY_PROMPT = \
 """
 <role>
@@ -1190,7 +1190,7 @@ Messages to summarize:
 </messages>
 
 """
-```
+````
 
 ### claude code's compact Strategy
 
@@ -1206,25 +1206,25 @@ Messages to summarize:
 
 触发压缩的时候他把 NO_TOOLS_PREMBLE 放在前面
 
-``` markdown
+```` markdown
 const NO_TOOLS_PREAMBLE = `CRITICAL: Respond with TEXT ONLY. Do NOT call any tools.
 
 - Do NOT use Read, Bash, Grep, Glob, Edit, Write, or ANY other tool.
 - You already have all the context you need in the conversation above.
 - Tool calls will be REJECTED and will waste your only turn — you will fail the task.
 - Your entire response must be plain text: an <analysis> block followed by a <summary> block.
-```
+````
 
 翻译过来是：
 
-``` markdown
+```` markdown
 注意：仅仅回答，不要调用工具（而且是什么都不能用）
 你已经有当前对话所需的全部上下文
 tool call 不允许执行，而且这会直接导致失败（因为会waste 掉这一轮）
 这么说好奇怪
 
 规定了回答模式为<analysis> 和  <summary> 的block
-```
+````
 
 看下来 Anthropic 在设计时反复提到了不允许调用工具，并且枚举了工具，而且陈述了调用的结果（即使调用了也会是失败，我估计时写的有检测代码兜底，而且必须是plain text）。
 
@@ -1232,7 +1232,7 @@ tool call 不允许执行，而且这会直接导致失败（因为会waste 掉�
 
 BASE_COMPACT_PROMPT
 
-``` markdown
+```` markdown
 
 const BASE_COMPACT_PROMPT = `Your task is to create a detailed summary of the conversation so far, paying close attention to the user's explicit requests and your previous actions.
 This summary should be thorough in capturing technical details, code patterns, and architectural decisions that would be essential for continuing development work without losing context.
@@ -1318,7 +1318,7 @@ When you are using compact - please focus on test output and code changes. Inclu
 </example>
 `
 """
-```
+````
 
 其抽取内容有好几个部分
 
@@ -1341,7 +1341,7 @@ When you are using compact - please focus on test output and code changes. Inclu
 DETAILED_ANALYSIS_INSTRUCTION_BASE = \
 
 """
-Before providing your final summary, wrap your analysis in <analysis> tags to organize your thoughts and ensure you've covered all necessary points. In your analysis process:
+Before providing your final summary, wrap your analysis in `<analysis>` tags to organize your thoughts and ensure you've covered all necessary points. In your analysis process:
 
 1. Chronologically analyze each message and section of the conversation. For each section thoroughly identify:
    - The user's explicit requests and intents
@@ -1418,7 +1418,7 @@ If there is a next step, include direct quotes from the most recent conversation
 他在结尾有拼接了 NO_TOOLS_TRAILER 再次强调不允许调用工具以及输出的格式，估计是为了防止长文本的稀释，在尾端又强调了一次
 const NO_TOOLS_TRAILER =
   '\n\nREMINDER: Do NOT call any tools. Respond with plain text only — ' +
-  'an <analysis> block followed by a <summary> block. ' +
+  'an `<analysis>` block followed by a `<summary>` block. ' +
   'Tool calls will be rejected and you will fail the task.'
 
 ### claude code compact prompt 总结
@@ -1450,7 +1450,7 @@ ps: AgentMiddleware 的专属状态要留在 Middleware 内部，他原生的几
 模型理所应当是第一选择，所以 TODO 就围绕了 wrap_model_call 去控制模型的生成(看下来是)，after_model 控制结果？
 
 ### TODO prompt
-```
+````
 WRITE_TODOS_TOOL_DESCRIPTION = """Use this tool to create and manage a structured task list for your current work session. This helps you track progress, organize complex tasks, and demonstrate thoroughness to the user.
 
 Only use this tool if you think it will be helpful in staying organized. If the user's request is trivial and takes less than 3 steps, it is better to NOT use this tool and just do the task directly.
@@ -1525,7 +1525,7 @@ Writing todos takes time and tokens, use it when it is helpful for managing comp
 - The `write_todos` tool should never be called multiple times in parallel.
 - Don't be afraid to revise the To-Do list as you go. New information may reveal new tasks that need to be done, or old tasks that are irrelevant."""  # noqa: E501
 
-```
+````
 
 TODO 的 prompt 分为俩
 一个是 WRITE_TODOS_TOOL_DESCRIPTION, 一个 是 WRITE_TODOS_SYSTEM_PROMPT
@@ -1635,13 +1635,13 @@ langchain 在设计 todo的时候会反复详细的设计和强调任务的推�
 
 ![LLMToolSelectorMiddleware 工具筛选流程](image/llm-tool-selector-middleware.png)
 
-```text
+````text
 Uses an LLM to select relevant tools before calling the main model.
 
     When an agent has many tools available, this middleware filters them down
     to only the most relevant ones for the user's query. This reduces token usage
     and helps the main model focus on the right tools.
-```
+````
 
 顾名思义，ToolSelect 中间件的描述是：Use an LLM to select a relevant tool before calling the main model。
 

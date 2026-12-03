@@ -86,7 +86,7 @@ Channel 类似信道的概念。我倾向于把他定义为运行中状态的改
 
 规定了两个属性类的参数，说是接受 -> 保存需要保存的内容到信道
 
-``` python
+```` python
 @property
 @abstractmethod
 def ValueType(self) -> Any:
@@ -96,7 +96,7 @@ def ValueType(self) -> Any:
 @abstractmethod
 def UpdateType(self) -> Any:
     """The type of the update received by the channel."""
-```
+````
 
 #### 3.1.4 checkpoint & from_checkpoint
 
@@ -111,7 +111,7 @@ def UpdateType(self) -> Any:
 
 `AnyValue` 除了 `channel` 的指定参数，又多规定了 `value` 参数，同时
 
-``` python
+```` python
     @property
     def ValueType(self) -> type[Value]:
         """The type of the value stored in the channel."""
@@ -156,7 +156,7 @@ def UpdateType(self) -> Any:
     def checkpoint(self) -> Value:
         return self.value
 
-```
+````
 
 AnyValue 规定了信道的更新和存储的值，可以看到没有做任何的转化，直入直出，此外 `AnyValue` 对于状态的意义是，把新增的 `value` 作为了信号标识
 有填充就返回/更新填充的内容，没有填充就返回 `Missing` 表示信道为空的信号，具体就不说了
@@ -176,7 +176,7 @@ AnyValue 规定了信道的更新和存储的值，可以看到没有做任何�
 
 在 `BinaryOperation` 里比较重要的是如下
 
-``` python
+```` python
  def update(self, values: Sequence[Value]) -> bool:
         if not values:
             return False
@@ -199,7 +199,7 @@ AnyValue 规定了信道的更新和存储的值，可以看到没有做任何�
             if not seen_overwrite:
                 self.value = self.operator(self.value, value)
         return True
-```
+````
 
 循环的时候，如果参数被 `Overwrite` 包裹，直接就更新过去, 不再走 `operator` 更新
 
@@ -213,7 +213,7 @@ AnyValue 规定了信道的更新和存储的值，可以看到没有做任何�
 > __slots__ = ("value", "guard")
 > 规定了两个参数，value 估计就是纯值 or somethingelse gurad 是
 
-``` python
+```` python
     def update(self, values: Sequence[Value]) -> bool:
         if len(values) == 0:
             if self.value is not MISSING:
@@ -230,18 +230,18 @@ AnyValue 规定了信道的更新和存储的值，可以看到没有做任何�
 
         self.value = values[-1]
         return True
-```
+````
 
 value 一次接收一个值，正如我刚才提到的，所以后面才写了一行这个
 
-``` python
+```` python
   if len(values) != 1 and self.guard:
             raise InvalidUpdateError(
                 f"At key '{self.key}': EphemeralValue(guard=True) 
                 can receive only one value per step. Use guard=False
                  if you want to store any one of multiple values."
             )
-```
+````
 
 ### 3.5 LastValue
 
@@ -253,7 +253,7 @@ value 一次接收一个值，正如我刚才提到的，所以后面才写了�
 > __slots__ = ("value",)
 > 规定 value 纯值
 
-``` python
+```` python
     def update(self, values: Sequence[Value]) -> bool:
         if len(values) == 0:
             return False
@@ -267,7 +267,7 @@ value 一次接收一个值，正如我刚才提到的，所以后面才写了�
 
         self.value = values[-1]
         return True
-```
+````
 
 也很简单，不说了
 
@@ -281,7 +281,7 @@ value 一次接收一个值，正如我刚才提到的，所以后面才写了�
 > __slots__ = ("names", "seen")
 > 规定了参数的 `name` 以及 `seen` 后者是监控参数
 
-``` python
+```` python
 def update(self, values: Sequence[Value]) -> bool:
         updated = False
         for value in values:
@@ -294,7 +294,7 @@ def update(self, values: Sequence[Value]) -> bool:
                     f"At key '{self.key}': Value {value} not in {self.names}"
                 )
         return updated
-```
+````
 
 以上是核心的方法 根据值是否已经全部收集完毕去判断是否可更新
 
@@ -317,7 +317,7 @@ def update(self, values: Sequence[Value]) -> bool:
 > __slots__ = ("values", "accumulate")
 > 是否堆积参数主要作用
 
-``` python
+```` python
 def update(self, values: Sequence[Value | list[Value]]) -> bool:
         updated = False
         if not self.accumulate:
@@ -327,7 +327,7 @@ def update(self, values: Sequence[Value | list[Value]]) -> bool:
             updated = True
             self.values.extend(flat_values)
         return updated
-```
+````
 
 根据是否堆积，只保留是否更新状态，否则就extend value
 
@@ -361,7 +361,7 @@ def update(self, values: Sequence[Value | list[Value]]) -> bool:
 
 #### base.init.CheckpointMetadata
 
-``` python
+```` python
 
 class CheckpointMetadata(TypedDict, total=False):
     """Metadata associated with a checkpoint."""
@@ -387,7 +387,7 @@ class CheckpointMetadata(TypedDict, total=False):
     Mapping from checkpoint namespace to checkpoint ID.
     """
 
-```
+````
 
 > 规定了 checkpointer 的 来源，给了四个参数 `input` `loop` `update` `fork` 分别代表，checkpointer 生成的阶段是，输入、循环、更新、fork 阶段
 > step: 用int 规定所处阶段，-1标识输入，0标识进入 loop, ...代表后续的所有阶段
@@ -395,7 +395,7 @@ class CheckpointMetadata(TypedDict, total=False):
 
 #### base.init.Checkpoint
 
-``` python
+```` python
 class Checkpoint(TypedDict):
     """State snapshot at a given point in time."""
 
@@ -423,7 +423,7 @@ class Checkpoint(TypedDict):
     updated_channels: list[str] | None
     """The channels that were updated in this checkpoint.
     """
-```
+````
 
 > v：规定了 Checkpoint 的格式版本，说是 v1
 > id: 用int 规定所处阶段，-1标识输入，0标识进入 loop, ...代表后续的所有阶段
@@ -437,7 +437,7 @@ class Checkpoint(TypedDict):
 
 > CheckpointTuple 的元组
 
-``` python
+```` python
 class CheckpointTuple(NamedTuple):
     """A tuple containing a checkpoint and its associated data."""
 
@@ -446,7 +446,7 @@ class CheckpointTuple(NamedTuple):
     metadata: CheckpointMetadata
     parent_config: RunnableConfig | None = None
     pending_writes: list[PendingWrite] | None = None
-```
+````
 
 1. `config` 凡是 `RunnableConfig` 都是可控制 langchain 运行的一堆参数， 什么控制 `callback`, 可配置的 configurable 参数，比如替换模型啥的，反正是开发者可自由支配的参数
 2. 剩下几个就不说了，唯一要提的就是 `pending_writes` 存储运行中产生的内容，并且不是立即加入的内容，所以叫pending
@@ -468,7 +468,7 @@ class CheckpointTuple(NamedTuple):
 
 这里有三个参数。 storage、writes、blobs
 
-``` python
+```` python
  storage: defaultdict[
         str,
         dict[str, dict[str, tuple[tuple[str, bytes], tuple[str, bytes], str | None]]],
@@ -485,14 +485,14 @@ class CheckpointTuple(NamedTuple):
         tuple[str, bytes],
     ]
 
-```
+````
 
 从 `CheckpointerTuple` 看下来 `writers` 主要是存储运行过程中生成，但是还没完全完成的东西
 `blobs` 则是对于 `channel_value` 的值进行单独存储。且是对每个 checkpoint id 生成当前状态的存储 
 
 `self.stores` 则是对checkpoint 完全体的存储，除了具体的值（具体的值会存放在blobs中）
 
-``` python
+```` python
 
 class InMemorySaver(
     BaseCheckpointSaver[str], AbstractContextManager, AbstractAsyncContextManager
@@ -560,7 +560,7 @@ class InMemorySaver(
             self.stack.enter_context(self.storage)  # type: ignore[arg-type]
             self.stack.enter_context(self.writes)  # type: ignore[arg-type]
             self.stack.enter_context(self.blobs)  # type: ignore[arg-type]
-```
+````
 
 ##### memory的 pipeline
 
@@ -569,7 +569,7 @@ class InMemorySaver(
 
 ##### memory.__init__.InMemorySaver.get_tuple
 
-``` python
+```` python
 def get_tuple(self, config: RunnableConfig) -> CheckpointTuple | None:
         """Get a checkpoint tuple from the in-memory storage.
 
@@ -651,7 +651,7 @@ def get_tuple(self, config: RunnableConfig) -> CheckpointTuple | None:
                         else None
                     ),
                 )
-```
+````
 
 ##### memory.__init__.InMemorySaver.put
 
@@ -660,7 +660,7 @@ def get_tuple(self, config: RunnableConfig) -> CheckpointTuple | None:
 
 同时，self.store作为
 
-``` python
+```` python
     def put(
         self,
         config: RunnableConfig,
@@ -706,7 +706,7 @@ def get_tuple(self, config: RunnableConfig) -> CheckpointTuple | None:
                 "checkpoint_id": checkpoint["id"],
             }
         }
-```
+````
 
 values: dict[str, Any] = c.pop("channel_values")  # type: ignore[misc]
 
@@ -715,10 +715,10 @@ values: dict[str, Any] = c.pop("channel_values")  # type: ignore[misc]
 
 具体为
 
-``` python
+```` python
 `_new_version_` (更新状态):{'__start__': {'messages': [...]}} -> {'messages': [HumanMessage()], 'branch:to:model': None}
 -> {'messages': [HumanMessage()], 'messages': [AIMessage()]} 有新的状态进入后大概就是这样，
-```
+````
 
 所以这就是他的记忆流，甚至说状态流的更新方式。
 
@@ -726,7 +726,7 @@ values: dict[str, Any] = c.pop("channel_values")  # type: ignore[misc]
 
 ##### memory.__init__.InMemorySaver.put_writes
 
-``` markdown
+```` markdown
 
 之前说记忆流的存储包含了过渡的信息，比如 {'branch:to:model' } 这种东西，明显的，
 这种状态下。表明了消息的进行态，消息正在生成中，但是消息的生成也有成功和失败的两种情况
@@ -739,10 +739,10 @@ putwrite 主要写入 self.write([])中，其形如
 
 
 
-```
+````
 
 
-``` python
+```` python
 def put_writes(
         self,
         config: RunnableConfig,
@@ -780,7 +780,7 @@ def put_writes(
                 self.serde.dumps_typed(v),
                 task_path,
             )
-```
+````
 
 ##### memory.__init__.InMemorySaver.list
 
@@ -858,12 +858,12 @@ TODO
 
 ### state.py (图创建的核心包)
 
-```python
+````python
 class StateGraph(Generic[StateT, ContextT, InputT, OutputT]):
     """A graph whose nodes communicate by reading and writing to a shared state.
 
     The signature of each node is `State -> Partial<State>`.
-```
+````
 
 graph 创建类，当前 create_agent 的底层方法之一，也是图的入口。
 
@@ -884,7 +884,7 @@ graph 创建类，当前 create_agent 的底层方法之一，也是图的入口
 
 ### _add_schema （对于图所需的参数管理的function）
 
-```python
+````python
     def _add_schema(self, schema: type[Any], /, allow_managed: bool = True) -> None:
         if schema not in self.schemas:
             _warn_invalid_state_schema(schema)
@@ -916,14 +916,14 @@ graph 创建类，当前 create_agent 的底层方法之一，也是图的入口
                         )
                 else:
                     self.managed[key] = managed
-```
+````
 
 该方法对参数做了三个分类，`Managed`、`Channel`、`Schemas` 目测涉及到参数的更新，状态的管理，以及整体参数的整合（Schemas）
 
 参数归约路径是 schema -> 使用 `_get_channels` 方法从 schema 中拆分出 channels 以及 managed，参数
 归纳到 `channel` 以及 `managed`、`schemas` 三个实例属性
 
-```python
+````python
 def _get_channels(
     schema: type[dict],
 ) -> tuple[dict[str, BaseChannel], dict[str, ManagedValueSpec], dict[str, Any]]:
@@ -945,9 +945,9 @@ def _get_channels(
         {k: v for k, v in all_keys.items() if is_managed_value(v)},
         type_hints,
     )
-```
+````
 
-```python
+````python
 def _get_channel(
     name: str, annotation: Any, *, allow_managed: bool = True
 ) -> BaseChannel | ManagedValueSpec:
@@ -972,7 +972,7 @@ def _get_channel(
     fallback: LastValue = LastValue(annotation)
     fallback.key = name
     return fallback
-```
+````
 
 他这个 `channel` 我在一开始始终没想明白是什么意思，细说下来（又要说废话了）】
 
@@ -985,7 +985,7 @@ def _get_channel(
 在 `create_agent` 方法中，agent 对于 `before/after/agent/model`等等中间件，通过 `add_node` 以及 `add_edage` 方法进行了组合，
 其中 `add_node` 是添加可执行节点，`add_edage` 则是添加可执行的路径（即比如middleware执行顺序是 before_Agent->beforemodel等）。但是具体他们是怎么组合的呢？
 
-``` python
+```` python
 def add_node(
         self,
         node: str | StateNode[NodeInputT, ContextT],
@@ -1201,7 +1201,7 @@ def add_node(
 
         return self
 
-```
+````
 
 `add_node` 用于把可执行StateGraph 定义的 node 节点容器中 `nodes: dict[str, StateNodeSpec[Any, ContextT]]`。并返回一个当前的实例对象
 `add_node` 的核心职责就是把执行节点封装为StateNode的类型，同时把可执行节点的函数转为 `Runnale` 对象，附带该节点的走向，元数据等等，最主要的一点是 Runnble对象支持 invoke和ainvoke对象, 用 `asyncio` 的 `run_in_executor` 进行封装, 针对input的state，没输入直接从Graph的SatateSchema 拿，如果规定了自己的参数就用自己的
@@ -1230,7 +1230,7 @@ def add_node(
 
 > 图编译，这里是定义好的图结构转向 `CompiledStateGraph` 的转换方法
 
-``` python
+```` python
 def compile(
         self,
         checkpointer: Checkpointer = None,
@@ -1388,7 +1388,7 @@ def compile(
 
         return compiled.validate()
 
-```
+````
 
 ## 10. langgraph_sdk
 
@@ -1438,14 +1438,14 @@ following the **Pregel Algorithm**/**Bulk Synchronous Parallel** model.
 结合了 **actors** 和 **channels** 两种，前者操纵信道读写数据同时，Pregel 将ap的运行拆分为数个步骤
 同时遵循Pregel算法和Bulk Synchronous Parallel，你问我这是啥，我怎么知道?
 
-``` python
+```` python
 
 class Pregel(
     PregelProtocol[StateT, ContextT, InputT, OutputT],
     Generic[StateT, ContextT, InputT, OutputT],
 ):
 
-```
+````
 
 粗看下代码，首先，`Pregel` 定义了图的行为以及一堆的参数, `StateGraph` 类通过添加 `add_edage` and `add_node` 后，调用`compile` 方法返回 `CompiledStateGraph`，`CompiledStateGraph` 又继承了 `Pregel`，所以直接调用 `invoke/ainvoke`，`stream/astream` 直接触发整个Graph的执行
 

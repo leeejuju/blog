@@ -1,214 +1,301 @@
 ---
-const navItems = [
-  { href: '/', label: 'Framework' },
-  { href: '/engineering/', label: 'paper & engineering' },
-  { href: '/rag/', label: 'RAG' },
-  { href: '/memory/', label: 'Memory' },
-  { href: '/eval/', label: 'evaluation & observability' },
-  { href: '/infra/', label: 'Infra' },
-  { href: '/agent-concepts/', label: 'Agent Concepts' },
-];
-
+import { SECTIONS } from '../consts';
 const pathname = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
 
-<header>
-  <div class="container">
-    <div class="header-left">
-      <img class="header-avatar" src="/images/avatar.png" alt="avatar" width="72" height="72" />
-      <a href="/" class="site-title">blog</a>
-    </div>
-    <nav class="top-nav" aria-label="Primary navigation">
-      <div class="nav-group">
-        <a class="nav-trigger" href="/blog/" aria-haspopup="true" aria-label="文章">
-          <span aria-hidden="true">文</span>
-          <span aria-hidden="true">章</span>
-        </a>
-        <div class="nav-menu">
-          {
-            navItems.map((item) => (
-              <a class:list={['nav-menu-link', { active: isActive(item.href) }]} href={item.href}>
-                {item.label}
-              </a>
-            ))
-          }
+<a class="skip-link" href="#main-content">
+  跳到正文
+</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-title" aria-label="juju's blog 首页">
+      juju<span>'s blog</span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <details class="category-menu">
+        <summary>
+          <span class="menu-full">文章</span>分类
+        </summary>
+        <div class="menu-items">
+          {SECTIONS.map((section) => (
+            <a
+              href={section.href}
+              aria-current={pathname === section.href ? 'page' : undefined}
+            >
+              {section.label}
+            </a>
+          ))}
         </div>
-      </div>
-      <a class="github-link" href="https://github.com/leeejuju" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </details>
+      <a class="header-rss" href="/rss.xml">
+        RSS
+      </a>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="切换到深色主题"
+        title="切换到深色主题"
+        hidden
+      >
+        <svg
+          class="moon-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z" />
+        </svg>
+        <svg
+          class="sun-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </svg>
+      </button>
+      <a
+        class="github-link"
+        href="https://github.com/leeejuju"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
     </nav>
   </div>
 </header>
 
 <style>
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(254, 249, 240, 0.75);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+  .site-header {
     border-bottom: 1px solid var(--border);
-    transition: background 0.3s, border-color 0.3s;
   }
-
-  @media (prefers-color-scheme: dark) {
-    header {
-      background: rgba(20, 18, 14, 0.75);
-    }
-  }
-
-  .container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 1em;
+  .header-inner {
+    max-width: var(--site-width);
+    margin: auto;
+    padding: 0 2rem;
+    height: 88px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 56px;
-    flex-wrap: nowrap;
     gap: 1rem;
   }
-
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: nowrap;
-    flex-shrink: 0;
-  }
-
-  .header-avatar {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
   .site-title {
-    font-size: 1.05rem;
-    font-weight: 700;
     color: var(--heading);
-    text-decoration: none;
-    letter-spacing: 0;
-    transition: opacity 0.2s;
+    font-size: 1.6rem;
+    font-weight: 650;
+    letter-spacing: -0.055em;
     white-space: nowrap;
-    flex-shrink: 0;
   }
-  .site-title:hover {
-    opacity: 0.7;
-  }
-
-  .top-nav {
-    display: flex;
-    align-items: center;
-    gap: 2.15rem;
-    flex-shrink: 0;
-  }
-
-  .nav-group {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 56px;
-  }
-
-  .nav-menu {
-    position: absolute;
-    top: calc(100% - 4px);
-    left: 50%;
-    width: min(280px, calc(100vw - 2rem));
-    padding: 0.45rem;
-    display: grid;
-    gap: 0.15rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: rgba(255, 251, 245, 0.96);
-    box-shadow: var(--shadow-md);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -6px);
-    transition: opacity 0.18s ease, transform 0.18s ease;
-  }
-
-  .nav-group:hover .nav-menu,
-  .nav-group:focus-within .nav-menu {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translate(-50%, 0);
-  }
-
-  .nav-trigger,
-  .nav-menu-link,
-  .github-link {
-    font-size: 0.93rem;
+  .site-title span {
+    font-weight: 400;
     color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
   }
-
-  .nav-menu-link {
-    display: block;
-    padding: 0.58rem 0.65rem;
-    border-radius: 6px;
-    line-height: 1.25;
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
   }
-
-  .nav-menu-link:hover,
-  .nav-menu-link.active {
+  .header-nav a,
+  summary {
+    color: var(--text-muted);
+  }
+  .header-nav a:hover,
+  summary:hover {
+    color: var(--accent);
+  }
+  .header-nav .github-link {
+    padding: 0.3rem 0.8rem;
     color: var(--heading);
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+    transition:
+      color 0.15s,
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .header-nav .github-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
     background: var(--accent-light);
   }
-
-  .nav-trigger,
-  .github-link {
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    color: var(--text);
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
   }
-
-  .nav-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.14em;
-    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', var(--font-sans);
-    line-height: 1;
-    letter-spacing: 0;
+  .theme-toggle:hover {
+    background: var(--accent-light);
+    color: var(--accent);
   }
-
-  .nav-group:hover .nav-trigger,
-  .nav-group:focus-within .nav-trigger,
-  .github-link:hover {
-    color: var(--heading);
-    border-bottom-color: var(--accent);
+  .theme-toggle svg {
+    width: 20px;
+    height: 20px;
   }
-
-  @media (prefers-color-scheme: dark) {
-    .nav-menu {
-      background: rgba(26, 24, 20, 0.96);
+  .sun-icon,
+  .theme-toggle[data-dark='true'] .moon-icon {
+    display: none;
+  }
+  .theme-toggle[data-dark='true'] .sun-icon {
+    display: block;
+  }
+  .category-menu {
+    position: relative;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.5rem 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+    transform: rotate(45deg);
+    margin: 0 2px 3px 9px;
+  }
+  .category-menu[open] summary::after {
+    transform: rotate(225deg);
+    margin-bottom: 0;
+  }
+  .menu-items {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 260px;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 10px 36px #0000000d;
+  }
+  .menu-items a {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    border-radius: 4px;
+  }
+  .menu-items a:hover,
+  .menu-items a[aria-current] {
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  @media (max-width: 640px) {
+    .header-inner {
+      height: 72px;
+      padding: 0 1.25rem;
     }
-  }
-
-  @media (max-width: 520px) {
-    .container {
-      padding: 0 0.75em;
-    }
-
     .site-title {
-      font-size: 1rem;
+      font-size: 1.3rem;
     }
-
-    .top-nav {
-      gap: 1.45rem;
+    .header-nav {
+      gap: 1rem;
     }
-
-    .nav-trigger,
-    .github-link {
-      font-size: 0.88rem;
+    .menu-items {
+      right: -5rem;
+      width: min(260px, calc(100vw - 2.5rem));
+    }
+  }
+  @media (max-width: 400px) {
+    .menu-full {
+      display: none;
+    }
+    .header-inner {
+      padding: 0 1rem;
+      gap: 0.5rem;
+    }
+    .site-title {
+      font-size: 1.2rem;
+    }
+    .header-nav {
+      gap: 0.6rem;
+      font-size: 0.8125rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .header-rss {
+      display: none;
+    }
+    .header-nav {
+      gap: 0.6rem;
+    }
+    .header-nav .github-link {
+      padding: 0.25rem 0.55rem;
+    }
+    .theme-toggle {
+      width: 32px;
+      height: 32px;
+      padding: 6px;
     }
   }
 </style>
+
+<script>
+  const themeToggle =
+    document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () =>
+    document.documentElement.dataset.theme
+      ? document.documentElement.dataset.theme === 'dark'
+      : systemTheme.matches;
+  const syncThemeButton = () => {
+    if (!themeToggle) return;
+    const dark = isDark();
+    const label = dark ? '切换到浅色主题' : '切换到深色主题';
+    themeToggle.dataset.dark = String(dark);
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+    themeToggle.hidden = false;
+  };
+  themeToggle?.addEventListener('click', () => {
+    const theme = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('juju-theme', theme);
+    } catch {
+      // Theme switching still works for this page without storage.
+    }
+    syncThemeButton();
+  });
+  systemTheme.addEventListener('change', syncThemeButton);
+  syncThemeButton();
+
+  const menu = document.querySelector<HTMLDetailsElement>('.category-menu');
+  document.addEventListener('click', (event) => {
+    if (
+      menu?.open &&
+      event.target instanceof Node &&
+      !menu.contains(event.target)
+    )
+      menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

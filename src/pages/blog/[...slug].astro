@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 // Find related posts sharing at least one category
 const allPosts = await getCollection('blog');
@@ -28,6 +28,6 @@ const relatedPosts = currentCategories.length > 0
 	: [];
 ---
 
-<BlogPost {...post.data} categories={post.data.categories} relatedPosts={relatedPosts}>
+<BlogPost {...post.data} categories={post.data.categories} relatedPosts={relatedPosts} headings={headings}>
 	<Content />
 </BlogPost>

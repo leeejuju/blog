@@ -1,44 +1,43 @@
 ---
-const today = new Date();
+const year = new Date().getFullYear();
 ---
 
-<footer>
-  <div class="footer-links">
-    <a href="/rss.xml">RSS</a>
-    <span class="sep">NOTHING GREAT SHOULD BE EASY</span>
-    <a href="https://github.com/leeejuju" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-  <p class="copyright">&copy; {today.getFullYear()} juju</p>
+<footer class="site-footer">
+  <span>© {year} juju</span>
+  <span class="motto">NOTHING GREAT SHOULD BE EASY</span>
+  <a href="/rss.xml">RSS 订阅</a>
 </footer>
-
 <style>
-  footer {
-    text-align: center;
-    padding: 3em 1em 4em 1em;
-    color: var(--text-muted);
-    font-size: 0.85rem;
+  .site-footer {
+    max-width: var(--site-width);
+    margin: 3rem auto 0;
+    padding: 2rem;
     border-top: 1px solid var(--border);
-    margin-top: 2em;
-  }
-  footer a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
+    font-size: 0.8125rem;
   }
-  footer a:hover {
+  .motto {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+  .site-footer a {
+    color: var(--text-muted);
+  }
+  .site-footer a:hover {
     color: var(--accent);
   }
-  .footer-links {
-    margin-bottom: 0.5em;
-    display: flex;
-    justify-content: center;
-    gap: 0.6em;
-  }
-  .sep {
-    color: var(--border);
-  }
-  .copyright {
-    margin: 0;
-    font-size: 0.9em;
+  @media (max-width: 640px) {
+    .site-footer {
+      padding: 1.5rem 1.25rem;
+      flex-wrap: wrap;
+    }
+    .motto {
+      order: 3;
+      width: 100%;
+    }
   }
 </style>

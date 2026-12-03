@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionNav from '../components/SectionNav.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SECTIONS, SITE_TITLE } from '../consts';
+
+interface Props {
+  section: (typeof SECTIONS)[number]['id'];
+}
+const section = SECTIONS.find((item) => item.id === Astro.props.section)!;
+const posts = (await getCollection('blog'))
+  .filter((post) => post.data.section?.toLowerCase() === section.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead
+      title={`${section.title} · ${SITE_TITLE}`}
+      description={section.description}
+    />
+  </head>
+  <body>
+    <Header />
+    <div class="page-grid">
+      <aside>
+        <SectionNav active={section.id} />
+      </aside>
+      <main id="main-content" class="archive-main">
+        <header class="archive-header">
+          <h1>{section.title}</h1>
+          <p>{section.description}</p>
+        </header>
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}/`} class="post-link">
+                <h2>{post.data.title}</h2>
+                {post.data.description !== post.data.title && (
+                  <p>{post.data.description}</p>
+                )}
+                <span class="post-date">
+                  <FormattedDate date={post.data.pubDate} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {posts.length === 0 && <p class="empty-state">这个分类还没有文章。</p>}
+        <a class="rss-link" href="/rss.xml">
+          通过 RSS 订阅
+        </a>
+      </main>
+    </div>
+    <Footer />
+  </body>
+</html>
+<style>
+  .archive-header {
+    margin-bottom: 2.75rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.65rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .archive-header p {
+    margin: 1rem 0 0;
+    color: var(--text-muted);
+    font-size: 1.0625rem;
+  }
+  .post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .post-list li {
+    margin: 0 0 2.25rem;
+  }
+  .post-link {
+    display: block;
+  }
+  .post-link h2 {
+    font-size: 1.1875rem;
+    font-weight: 550;
+    letter-spacing: -0.015em;
+    line-height: 1.5;
+    margin: 0 0 0.35rem;
+    transition: color 0.15s;
+  }
+  .post-link p {
+    margin: 0 0 0.4rem;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .post-date {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+  .post-link:hover h2 {
+    color: var(--accent);
+  }
+  .rss-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-decoration: underline;
+  }
+  .empty-state {
+    color: var(--text-muted);
+  }
+  @media (max-width: 640px) {
+    .archive-header {
+      margin-bottom: 2.25rem;
+    }
+    .post-link h2 {
+      font-size: 1.125rem;
+    }
+  }
+</style>

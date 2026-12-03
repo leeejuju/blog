@@ -1,0 +1,270 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props {
+  headings: MarkdownHeading[];
+}
+const headings = Astro.props.headings.filter(
+  (heading) => heading.depth >= 2 && heading.depth <= 5,
+);
+---
+
+{headings.length > 0 && (
+  <details class="toc-shell" open>
+    <summary>本页目录</summary>
+    <nav
+      class="toc-nav"
+      aria-label="本页目录"
+      style={`--toc-count: ${headings.length + 1}`}
+    >
+      <div class="toc-controls">
+        <span>本页目录</span>
+        <button
+          class="toc-toggle"
+          aria-expanded="false"
+          aria-controls="toc-list"
+          hidden
+        >
+          展开
+        </button>
+      </div>
+      <ol id="toc-list" class="toc-list">
+        <li>
+          <a
+            href="#article-start"
+            data-target="article-start"
+            data-depth="2"
+            aria-current="location"
+          >
+            <span class="toc-mark" aria-hidden="true"></span>
+            <span class="toc-label">概览</span>
+          </a>
+        </li>
+        {headings.map((heading) => (
+          <li>
+            <a
+              href={`#${encodeURIComponent(heading.slug)}`}
+              data-target={heading.slug}
+              data-depth={heading.depth}
+            >
+              <span class="toc-mark" aria-hidden="true"></span>
+              <span class="toc-label">{heading.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </details>
+)}
+<style>
+  .toc-shell {
+    position: sticky;
+    top: 2.5rem;
+  }
+  summary {
+    display: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+  .toc-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+  .toc-toggle {
+    border: 0;
+    padding: 0.25rem;
+    color: var(--text-muted);
+    background: none;
+    cursor: pointer;
+    font-size: 0.8125rem;
+  }
+  .toc-toggle:hover {
+    color: var(--accent);
+  }
+  .toc-list {
+    max-height: calc(100dvh - 13rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    list-style: none;
+    margin: 0;
+    padding: 4px 6px 4px 4px;
+  }
+  li {
+    margin: 0;
+  }
+  .toc-list a {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+  .toc-mark {
+    width: 16px;
+    height: 1px;
+    background: var(--border-strong);
+    flex: 0 0 auto;
+    align-self: center;
+  }
+  [data-depth='3'] .toc-mark {
+    width: 10px;
+  }
+  [data-depth='4'] .toc-mark,
+  [data-depth='5'] .toc-mark {
+    width: 6px;
+  }
+  .toc-label {
+    overflow-wrap: anywhere;
+  }
+  .toc-list a:hover,
+  .toc-list a[aria-current] {
+    color: var(--accent);
+  }
+  .toc-list a[aria-current] .toc-mark {
+    background: var(--accent);
+    height: 2px;
+  }
+  @media (min-width: 821px) {
+    .toc-enhanced:not(.toc-expanded) a {
+      height: clamp(12px, calc((100dvh - 14rem) / var(--toc-count)), 24px);
+      padding: 0;
+      align-items: center;
+    }
+    .toc-enhanced:not(.toc-expanded) .toc-label {
+      position: absolute;
+      left: 28px;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0.2rem 0;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    .toc-enhanced:not(.toc-expanded) a[aria-current] .toc-label,
+    .toc-enhanced:not(.toc-expanded) a:is(:hover, :focus-visible) .toc-label {
+      opacity: 1;
+    }
+    .toc-enhanced:not(.toc-expanded) a:is(:hover, :focus-visible) .toc-label {
+      z-index: 2;
+    }
+    .toc-enhanced:not(.toc-expanded) a[aria-current] .toc-mark {
+      width: 22px;
+    }
+  }
+  @media (max-width: 820px) {
+    .toc-shell {
+      position: static;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    summary {
+      display: list-item;
+      margin-left: 1rem;
+    }
+    .toc-controls {
+      display: none;
+    }
+    .toc-list {
+      max-height: 50vh;
+      margin-top: 0.75rem;
+    }
+    .toc-list a {
+      min-height: 40px;
+    }
+  }
+</style>
+<script>
+  const toc = document.querySelector<HTMLElement>('.toc-nav');
+  const shell = document.querySelector<HTMLDetailsElement>('.toc-shell');
+  const article = document.getElementById('article-body');
+  const list = document.getElementById('toc-list');
+  const toggle = document.querySelector<HTMLButtonElement>('.toc-toggle');
+
+  if (toc && shell && article && list && toggle) {
+    const links = Array.from(
+      toc.querySelectorAll<HTMLAnchorElement>('a[data-target]'),
+    );
+    const entries = links.flatMap((link) => {
+      const heading = document.getElementById(link.dataset.target!);
+      return heading ? [{ heading, link }] : [];
+    });
+    const mobile = window.matchMedia('(max-width: 820px)');
+    const updateLayout = () => {
+      shell.open = !mobile.matches;
+    };
+    updateLayout();
+    mobile.addEventListener('change', updateLayout);
+    toc.classList.add('toc-enhanced');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const expanded = toc.classList.toggle('toc-expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '收起' : '展开';
+    });
+    links.forEach((link) =>
+      link.addEventListener('click', () => {
+        if (mobile.matches) shell.open = false;
+      }),
+    );
+
+    let activeLink = links[0];
+    let ticking = false;
+    const updateActiveHeading = () => {
+      ticking = false;
+      let current = entries[0];
+      for (const entry of entries) {
+        if (entry.heading.getBoundingClientRect().top <= 80) current = entry;
+        else break;
+      }
+      if (
+        window.scrollY > 0 &&
+        article.getBoundingClientRect().bottom <= window.innerHeight
+      ) {
+        current = entries.at(-1) ?? current;
+      }
+      if (!current || current.link === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current.link.setAttribute('aria-current', 'location');
+      activeLink = current.link;
+      // Keep long outlines in view without moving the article or stealing focus.
+      if (!mobile.matches && !toc.matches(':hover, :focus-within')) {
+        const itemBounds = activeLink.getBoundingClientRect();
+        const listBounds = list.getBoundingClientRect();
+        if (
+          itemBounds.top < listBounds.top ||
+          itemBounds.bottom > listBounds.bottom
+        ) {
+          list.scrollTop +=
+            itemBounds.top - listBounds.top - list.clientHeight / 2;
+        }
+      }
+    };
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateActiveHeading);
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('hashchange', requestUpdate);
+    window.addEventListener('pageshow', requestUpdate);
+    new ResizeObserver(requestUpdate).observe(article);
+    document.fonts.ready.then(requestUpdate);
+    requestUpdate();
+  }
+</script>
