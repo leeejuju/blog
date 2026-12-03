@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "sync:issues": "node scripts/sync-issues.mjs",
+    "test:issues": "node --test scripts/sync-issues.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.3",

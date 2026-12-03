@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  issues:
+    types: [opened, edited, labeled, unlabeled, deleted, transferred]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -16,9 +16,22 @@ concurrency:
 
 jobs:
   build:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'issues' ||
+        (github.event.issue.user.login == github.repository_owner &&
+          (contains(github.event.issue.labels.*.name, 'blog') ||
+           github.event.label.name == 'blog' ||
+           github.event.action == 'deleted' || github.event.action == 'transferred')))
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Queued runs must build the latest source, not an older event SHA.
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -27,7 +40,33 @@ jobs:
 
       - run: npm ci
 
+      - name: Test Issue publishing
+        run: npm run test:issues
+
+      - name: Prepare publishing label
+        if: github.event_name != 'issues'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-issues.mjs --ensure-label
+
+      - name: Sync published Issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:issues
+
       - run: npm run build
+
+      - name: Save validated Issue articles
+        run: |
+          git add -- src/content/blog/issues
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'docs: sync published blog issues'
+            git push origin HEAD:main
+          fi
+        # GITHUB_TOKEN pushes do not trigger another push workflow. This run
+        # builds and deploys the same files, so publication never depends on it.
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -36,8 +75,12 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/deploy-pages@v4
+        id: deployment
