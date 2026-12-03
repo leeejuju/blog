@@ -494,7 +494,7 @@ _convert_v0_multimodal_input_to_v1
 
 方法具体我就不提供了
 
-总之要满足符合 OpenAI 的格式，image 文件，需要block 的顶级字段符合 {"type", "image_url", "detail"},同时 iamge_url 需要是 dict, 且 url 必须是 str .
+总之要满足符合 OpenAI 的格式，image 文件，需要block 的顶级字段符合 `{"type", "image_url", "detail"}`,同时 iamge_url 需要是 dict, 且 url 必须是 str .
 
 file 和 audio 倒是简单一点，
 
@@ -963,7 +963,7 @@ class Runnable(ABC, Generic[Input, Output]):
 
 #### 🌟第二部分：一切都是Serializable之RunnableSerializable
 
-``` python
+```` python
 class RunnableSerializable(Serializable, Runnable[Input, Output]):
     """Runnable that can be serialized to JSON."""
 
@@ -1110,7 +1110,7 @@ class RunnableSerializable(Serializable, Runnable[Input, Output]):
             prefix_keys=prefix_keys,
         )
 
-```
+````
 
 其承载的核心功能就是Serialize所有可Serialize的Runnable的对象，langchain重写了Serializable，填充了关于lc的一堆属性，如下
 这些参数再上面也说过了
