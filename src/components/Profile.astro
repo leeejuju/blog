@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+import { SITE_AUTHOR, SITE_EMAIL } from '../consts';
+---
+
+<section class="profile panel">
+  <div class="portrait">
+    <Image src={avatar} width={360} alt="戴草帽、喝咖啡的 juju 小鸭" loading="eager" />
+    <svg viewBox="0 0 190 135" fill="#f6ce71" stroke="#25271f" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <path d="M26 15q1 12 10 13-9 1-10 13-2-12-11-13 9-1 11-13Z"/>
+      <path d="M164 73q1 11 9 12-8 1-9 12-2-11-10-12 8-1 10-12Z"/>
+      <path d="M178 60v11m-5-5h10M12 50v8m-4-4h8" stroke="var(--heading)" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h2>{SITE_AUTHOR}</h2>
+  <p>Nothing great should be easy.</p>
+  <div class="contacts">
+    <a class="button" href="https://github.com/leeejuju" target="_blank" rel="noopener noreferrer">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.07 0 0 .98-.32 3.19 1.19a11 11 0 0 1 5.8 0c2.22-1.51 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.07a4.5 4.5 0 0 1 1.2 3.11c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+      </svg>
+      GitHub
+    </a>
+    <a class="button gmail" href={`mailto:${SITE_EMAIL}`} title={SITE_EMAIL}>
+      <svg width="18" height="16" viewBox="0 0 24 18" aria-hidden="true">
+        <path fill="#4285f4" d="M0 4.5 5 8v10H1.5A1.5 1.5 0 0 1 0 16.5Z"/>
+        <path fill="#34a853" d="m24 4.5-5 3.5v10h3.5a1.5 1.5 0 0 0 1.5-1.5Z"/>
+        <path fill="#ea4335" d="m5 2 7 5.25L19 2v6l-7 5.25L5 8Z"/>
+        <path fill="#c5221f" d="M0 4.5V2.3A2.3 2.3 0 0 1 3.68.46L5 2v6Z"/>
+        <path fill="#fbbc04" d="M24 4.5V2.3A2.3 2.3 0 0 0 20.32.46L19 2v6Z"/>
+      </svg>
+      Gmail
+    </a>
+  </div>
+</section>
+<style>
+  .profile { padding: 1.5rem 0.8rem; text-align: center; }
+  .portrait { position: relative; width: 190px; max-width: 100%; margin: auto; }
+  .portrait svg { position: absolute; inset: 0; width: 100%; }
+  .portrait img {
+    display: block;
+    width: 70%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 0 auto;
+    border: 2px solid #25271f;
+    border-radius: 50%;
+    box-shadow: 2px 3px #25271f;
+  }
+  h2 { font: 850 1.95rem/1.15 var(--font-display); letter-spacing: -0.045em; margin: 0.9rem 0 0.45rem; }
+  p { font-weight: 650; color: var(--text-muted); font-size: 0.855rem; margin: 0; }
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    max-width: 13rem;
+    margin: 1rem auto 0;
+  }
+  .button {
+    gap: 0.35rem;
+    padding-inline: 0.35rem;
+    background: var(--accent-light);
+  }
+  .gmail { background: var(--bg-card); }
+</style>

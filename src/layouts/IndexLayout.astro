@@ -1,0 +1,58 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Profile from '../components/Profile.astro';
+import SectionNav from '../components/SectionNav.astro';
+import IndexTools from '../components/IndexTools.astro';
+import type { Post } from '../blog';
+
+interface Props {
+  title: string;
+  description: string;
+  posts: Post[];
+  active?: string;
+}
+const { title, description, active, posts } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head><BaseHead title={title} description={description}/></head>
+  <body>
+    <Header />
+    <div class="container index-layout">
+      <aside class="left">
+        <Profile />
+        <SectionNav active={active} posts={posts}/>
+      </aside>
+      <main id="main-content"><slot /></main>
+      <aside class="right"><IndexTools posts={posts}/></aside>
+    </div>
+    <Footer />
+  </body>
+</html>
+<style>
+  .index-layout {
+    display: grid;
+    grid-template-columns: minmax(224px, 19.5%) minmax(0, 1fr) minmax(224px, 19.5%);
+    align-items: start;
+    gap: var(--gap);
+    margin-top: clamp(1.4rem, 2vw, 2rem);
+  }
+  aside, main { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 1110px) {
+    .index-layout { grid-template-columns: 235px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .right { grid-column: 1; }
+    main { grid-area: 1 / 2 / 3 / 3; }
+  }
+  @media (max-width: 820px) {
+    .index-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main { grid-area: 1 / 1 / 2 / -1; }
+    .right { grid-column: 2; }
+  }
+  @media (max-width: 540px) {
+    .index-layout { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+    .right { grid-column: 1; }
+  }
+</style>

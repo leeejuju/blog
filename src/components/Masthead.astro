@@ -1,0 +1,79 @@
+---
+import Dices from '@lucide/astro/icons/dices';
+import type { Post } from '../blog';
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<header class="masthead panel">
+  <div>
+    <h1>Agent 工程手记</h1>
+    <p><span>框架源码、论文笔记</span><wbr/><span>与 LLM 工程实践</span></p>
+    {posts.length > 0 && (
+      <button class="button" type="button" data-random={JSON.stringify(posts.map(p => p.id))} hidden>
+        <Dices size={18}/>随机读一篇
+      </button>
+    )}
+  </div>
+  <img src="/images/desk.svg" width="320" height="222" alt="" fetchpriority="high"/>
+</header>
+<style>
+  .masthead {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 218px;
+    padding: 1.8rem 5%;
+    background-color: var(--accent-light);
+    background-image:
+      linear-gradient(#3d704b12 1px, transparent 1px),
+      linear-gradient(90deg, #3d704b12 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.95rem, 3vw, 2.75rem);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+    margin: 0;
+  }
+  p { font-size: clamp(0.875rem, 1.2vw, 1rem); font-weight: 600; margin: 0.6rem 0 1.3rem; }
+  span { white-space: nowrap; }
+  button { background: var(--gold); }
+  img {
+    position: absolute;
+    z-index: -1;
+    right: 1%;
+    width: 45%;
+    height: 94%;
+    object-fit: contain;
+  }
+  @media (min-width: 821px) and (max-width: 990px), (max-width: 625px) {
+    .masthead { min-height: 186px; padding-block: 1.35rem; }
+    h1 { font-size: 1.75rem; }
+    p { max-width: 16em; margin-bottom: 1rem; }
+    img { width: 42%; }
+  }
+  @media (max-width: 490px) {
+    .masthead { min-height: 174px; padding: 1.25rem 4.5%; }
+    h1 { font-size: clamp(1.26rem, 5.8vw, 1.65rem); }
+    p { font-size: 0.815rem; max-width: 11.5em; line-height: 1.55; margin-block: 0.5rem 0.85rem; text-wrap: balance; }
+    img { width: 44%; right: 0; }
+    button { padding: 0.4rem 0.65rem; font-size: 0.8125rem; }
+  }
+</style>
+<script>
+  const random = document.querySelector<HTMLButtonElement>('[data-random]');
+  if (random) {
+    const ids: string[] = JSON.parse(random.dataset.random!);
+    random.hidden = false;
+    random.addEventListener('click', () => {
+      const id = ids[Math.floor(Math.random() * ids.length)];
+      location.assign('/blog/' + id + '/');
+    });
+  }
+</script>

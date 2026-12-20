@@ -1,0 +1,63 @@
+---
+import ChartColumn from '@lucide/astro/icons/chart-column';
+import Calendar from '@lucide/astro/icons/calendar-days';
+import FileText from '@lucide/astro/icons/file-text';
+import Folder from '@lucide/astro/icons/folder';
+import Hash from '@lucide/astro/icons/hash';
+import Tags from '@lucide/astro/icons/tags';
+import { getTags, tagUrl, type Post } from '../blog';
+import { SECTIONS } from '../consts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const tags = getTags(posts);
+const lastUpdate = Math.max(...posts.map(({data}) => (data.updatedDate ?? data.pubDate).valueOf()));
+---
+
+<section class="panel">
+  <h2 class="panel-title"><ChartColumn size={21}/>站点统计</h2>
+  <dl>
+    <div><dt><FileText size={16}/>文章</dt><dd>{posts.length}</dd></div>
+    <div><dt><Folder size={16}/>分类</dt><dd>{SECTIONS.length}</dd></div>
+    <div><dt><Hash size={16}/>标签</dt><dd>{tags.length}</dd></div>
+    {posts.length > 0 && <div><dt><Calendar size={16}/>最近更新</dt><dd><FormattedDate date={new Date(lastUpdate)}/></dd></div>}
+  </dl>
+</section>
+{tags.length > 0 && (
+  <section class="panel">
+    <h2 class="panel-title"><Tags size={21}/>文章标签</h2>
+    <div class="tags">
+      {tags.map(([name, count]) => (
+        <a data-tag={name} href={tagUrl(name)} title={name + ' · ' + count + ' 篇文章'}><span>#</span>{name}</a>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  section { padding: 1.2rem; }
+  dl { margin: 0.9rem 0 0; display: grid; gap: 0.8rem; font-size: 0.9rem; }
+  dl div, dt { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  dt { color: var(--text-muted); font-weight: 600; }
+  dt :global(svg) { color: var(--accent); }
+  dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem 0.4rem; margin-top: 1rem; }
+  a {
+    font-weight: 750;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    padding: 0.28rem 0.425rem;
+    border: 1px solid var(--heading);
+    border-radius: 6px;
+    color: var(--heading);
+    background: var(--accent-light);
+  }
+  a:nth-child(4n+2) { background: light-dark(#f5dfad, #655433); }
+  a:nth-child(4n+3) { background: light-dark(#d7e6e7, #39505e); }
+  a:nth-child(4n) { background: light-dark(#f6d7bf, #664c42); }
+  a[aria-current] { background: var(--heading); color: var(--paper); }
+  a:hover { box-shadow: 2px 2px var(--outline); transform: translate(-1px, -1px); }
+  span { margin-right: 0.2rem; opacity: 0.7; }
+</style>

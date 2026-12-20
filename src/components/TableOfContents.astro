@@ -9,10 +9,10 @@ const headings = Astro.props.headings.filter(
 ---
 
 {headings.length > 0 && (
-  <details class="toc-shell" open>
+  <details class="toc-shell panel" open>
     <summary>本页目录</summary>
     <nav
-      class="toc-nav"
+      class="toc-nav toc-expanded"
       aria-label="本页目录"
       style={`--toc-count: ${headings.length + 1}`}
     >
@@ -20,11 +20,11 @@ const headings = Astro.props.headings.filter(
         <span>本页目录</span>
         <button
           class="toc-toggle"
-          aria-expanded="false"
+          aria-expanded="true"
           aria-controls="toc-list"
           hidden
         >
-          展开
+          收起
         </button>
       </div>
       <ol id="toc-list" class="toc-list">
@@ -58,7 +58,8 @@ const headings = Astro.props.headings.filter(
 <style>
   .toc-shell {
     position: sticky;
-    top: 2.5rem;
+    top: 1.5rem;
+    padding: 1.2rem;
   }
   summary {
     display: none;
@@ -70,9 +71,12 @@ const headings = Astro.props.headings.filter(
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
-    color: var(--text-muted);
-    font-size: 0.8125rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--heading);
+    font-size: 1rem;
+    font-weight: 800;
   }
   .toc-toggle {
     border: 0;
@@ -145,7 +149,7 @@ const headings = Astro.props.headings.filter(
       top: 50%;
       transform: translateY(-50%);
       padding: 0.2rem 0;
-      background: var(--bg);
+      background: var(--paper);
       opacity: 0;
       pointer-events: none;
       z-index: 1;
@@ -169,12 +173,11 @@ const headings = Astro.props.headings.filter(
     .toc-shell {
       position: static;
       padding: 0.75rem 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      padding-inline: 1rem;
     }
     summary {
       display: list-item;
-      margin-left: 1rem;
+      font-weight: 750;
     }
     .toc-controls {
       display: none;

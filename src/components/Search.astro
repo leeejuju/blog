@@ -1,0 +1,133 @@
+---
+import SearchIcon from '@lucide/astro/icons/search';
+import X from '@lucide/astro/icons/x';
+---
+
+<button type="button" id="search-open" aria-label="搜索文章" aria-haspopup="dialog" hidden>
+  <SearchIcon size={18} /><span>搜索文章...</span><kbd>/</kbd>
+</button>
+<dialog class="panel" id="search-panel" aria-label="搜索文章">
+  <form method="dialog">
+    <SearchIcon size={21} />
+    <input type="search" aria-label="关键词" placeholder="搜索标题、摘要或标签" autocomplete="off" autofocus/>
+    <button aria-label="关闭搜索" type="button"><X size={21}/></button>
+  </form>
+  <p role="status"></p>
+  <div class="results"></div>
+</dialog>
+<style>
+  button, form {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  button {
+    background: none;
+    border: none;
+    padding: 0.4rem;
+  }
+  #search-open {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    border: 1.5px solid var(--outline);
+    border-radius: 8px;
+    height: 38px;
+    padding-inline: 0.8rem 0.55rem;
+    width: clamp(12rem, 17vw, 16rem);
+  }
+  kbd {
+    margin-left: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--paper);
+    font: 0.8rem/1.35 var(--font-mono);
+    width: 1.25rem;
+  }
+  #search-open:hover {
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  dialog {
+    width: min(570px, 92vw);
+    padding: 0;
+    color: var(--text);
+    margin: min(12vh, 6rem) auto auto;
+  }
+  dialog::backdrop { background: #181e19a6; }
+  form { padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--border-strong); }
+  input { background: transparent; border: none; outline: none; min-width: 0; flex: 1; }
+  input:focus-visible { outline: 2px solid var(--accent); }
+  p { font-size: 0.875rem; color: var(--text-muted); margin: 1rem 1.25rem 0.5rem; }
+  .results { max-height: 55dvh; padding: 0 0.5rem 0.6rem; overflow-y: auto; }
+  .results :global(a) { display: block; padding: 0.6rem 0.75rem; font-weight: 750; color: var(--heading); border-radius: 6px; }
+  .results :global(a:is(:hover, :focus-visible)) { background: var(--accent-light); outline-offset: -2px; }
+  .results :global(small) { display: block; color: var(--accent); font-weight: 650; }
+  @media (max-width: 930px) {
+    #search-open { width: 38px; padding: 0; justify-content: center; border: 0; background: none; color: var(--heading); }
+    #search-open :global(svg) { width: 21px; height: 21px; }
+    span, kbd { display: none; }
+  }
+</style>
+<script>
+  type Result = { url: string; title: string; section: string; description: string; tags: string[] };
+  const trigger = document.querySelector<HTMLButtonElement>('#search-open')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#search-panel')!;
+  const input = dialog.querySelector('input')!;
+  const results = dialog.querySelector('.results')!;
+  const status = dialog.querySelector('p')!;
+  let posts: Result[] | undefined;
+  trigger.hidden = false;
+
+  function filter() {
+    if (!posts) return;
+    const query = input.value.trim().toLowerCase();
+    const matches = posts.filter(p =>
+      [p.title, p.section, p.description, ...p.tags].join(' ').toLowerCase().includes(query),
+    );
+    status.textContent = matches.length ? `共 ${matches.length} 篇文章` : '没有匹配的文章，试试其他关键词。';
+    results.replaceChildren(...matches.map(post => {
+      const link = document.createElement('a');
+      link.href = post.url;
+      link.textContent = post.title;
+      const section = document.createElement('small');
+      section.textContent = post.section;
+      link.append(section);
+      return link;
+    }));
+    results.scrollTop = 0;
+  }
+
+  trigger.addEventListener('click', async () => {
+    dialog.showModal();
+    input.select();
+    if (!posts) {
+      status.textContent = '正在加载文章…';
+      try {
+        const response = await fetch('/search.json');
+        if (!response.ok) throw new Error();
+        posts = await response.json();
+      } catch {
+        status.textContent = '暂时无法加载文章，请重新打开搜索。';
+        return;
+      }
+    }
+    filter();
+  });
+  dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  input.addEventListener('input', filter);
+  dialog.querySelector('form')!.addEventListener('submit', event => {
+    event.preventDefault();
+    results.querySelector('a')?.click();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        !dialog.open && !(event.target as HTMLElement)?.closest('input, textarea, [contenteditable]')) {
+      event.preventDefault();
+      trigger.click();
+    }
+  });
+</script>

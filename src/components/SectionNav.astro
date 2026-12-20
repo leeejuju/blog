@@ -1,84 +1,58 @@
 ---
+import Folder from '@lucide/astro/icons/folder';
+import Library from '@lucide/astro/icons/library';
 import { SECTIONS } from '../consts';
+import type { Post } from '../blog';
+
 interface Props {
-  active: string;
+  active?: string;
+  posts: Post[];
 }
-const { active } = Astro.props;
+const { active, posts } = Astro.props;
+const colors = ['#a8c8a0', '#f0cb7d', '#a4c9dc', '#e6ac90', '#c2b5da', '#e0c9a6', '#9cc8bb'];
 ---
 
-<nav class="section-nav" aria-label="文章分类">
-  <p class="nav-label">分类</p>
+<nav class="section-nav panel" aria-label="文章分类">
+  <h2 class="panel-title"><Library size={21}/>文章分类</h2>
   <ul>
-    {SECTIONS.map((section) => (
+    {SECTIONS.map((section, i) => (
       <li>
-        <a
-          href={section.href}
-          aria-current={section.id === active ? 'page' : undefined}
-        >
-          {section.label}
+        <a href={section.href} aria-current={section.id === active ? 'page' : undefined}>
+          <Folder size={17} fill={colors[i]} color="var(--heading)" stroke-width={1.75}/>
+          <span>{section.id === 'eval' ? 'Evaluation' : section.label}</span>
+          <span class="count">{posts.filter(p => p.data.section?.toLowerCase() === section.id).length}</span>
         </a>
       </li>
     ))}
   </ul>
 </nav>
 <style>
-  .section-nav {
-    position: sticky;
-    top: 3rem;
-  }
-  .nav-label {
-    margin: 0 0 1rem;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  li {
-    margin: 0;
-  }
+  .section-nav { padding: 1.2rem 0.625rem 0.85rem; }
+  h2 { padding-inline: 0.5rem; }
+  ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+  li { margin: 0; }
   a {
-    display: block;
-    padding: 0.6rem 0 0.6rem 1rem;
-    border-left: 1px solid var(--border);
-    color: var(--text-muted);
-    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 6px;
+    padding: 0.6rem 0.375rem;
+    color: var(--text);
+    font-weight: 750;
+    line-height: 1.55;
     font-size: 0.875rem;
   }
-  a[aria-current] {
+  .count {
+    margin-left: auto;
+    font-size: 0.825rem;
+    font-weight: 750;
+    text-align: center;
+    min-width: 1.3rem;
+    background: var(--bg-card);
+    border-radius: 5px;
+  }
+  a:is(:hover, [aria-current]) {
     color: var(--accent);
-    border-left: 2px solid var(--accent);
-    padding-left: calc(1rem - 1px);
-    font-weight: 600;
-  }
-  a:hover {
-    color: var(--heading);
-  }
-  @media (max-width: 820px) {
-    .section-nav {
-      position: static;
-    }
-    .nav-label {
-      display: none;
-    }
-    ul {
-      display: flex;
-      gap: 1.25rem;
-      overflow-x: auto;
-      padding-bottom: 0.6rem;
-      scrollbar-width: thin;
-    }
-    a,
-    a[aria-current] {
-      padding: 0.5rem 0;
-      border-left: 0;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-    }
-    a[aria-current] {
-      border-bottom-color: var(--accent);
-    }
+    background: var(--accent-light);
   }
 </style>

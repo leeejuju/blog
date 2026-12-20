@@ -1,0 +1,87 @@
+---
+import Archive from '@lucide/astro/icons/archive';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import IndexLayout from '../../layouts/IndexLayout.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { getPosts, sectionFor } from '../../blog';
+
+const posts = await getPosts();
+const years = [...new Set(posts.map(p => p.data.pubDate.getUTCFullYear()))];
+---
+
+<IndexLayout title={'文章归档 · ' + SITE_TITLE} description={SITE_DESCRIPTION} posts={posts}>
+  <section class="panel">
+    <header>
+      <h1 class="panel-title"><Archive size={23}/>文章归档</h1>
+      <span id="count">{posts.length} 篇文章</span>
+    </header>
+    <p id="filter" hidden>
+      <span></span>
+      <a href="/archive/">显示全部</a>
+    </p>
+    {years.map(year => {
+      const entries = posts.filter(p => p.data.pubDate.getUTCFullYear() === year);
+      return (
+        <details open>
+          <summary>{year}<small>{entries.length} 篇</small><ChevronDown size={18}/></summary>
+          <ul>
+            {entries.map(post => (
+              <li data-tags={JSON.stringify(post.data.categories)}>
+                <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toISOString().slice(5, 10)}</time>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                <span>{sectionFor(post)?.label}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      );
+    })}
+  </section>
+</IndexLayout>
+<style>
+  section { padding: 1.5rem clamp(1.1rem, 2.2vw, 2rem); }
+  header, summary, p { display: flex; align-items: center; gap: 0.75rem; }
+  header { justify-content: space-between; padding-bottom: 1rem; border-bottom: 2px solid var(--heading); }
+  h1 { font-size: 1.35rem; }
+  #count, small { font: 600 0.875rem var(--font-sans); color: var(--text-muted); }
+  p { margin: 1rem 0; padding: 0.5rem 0.7rem; background: var(--accent-light); border-radius: 6px; justify-content: space-between; }
+  p a { flex: none; font-size: 0.875rem; }
+  summary { list-style: none; font: 800 1.5rem var(--font-display); padding: 1.25rem 0 0.75rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { margin-left: auto; }
+  details:not([open]) :global(svg) { transform: rotate(-90deg); }
+  ul { list-style: none; margin: 0 0 0 0.4rem; padding: 0; border-left: 2px dotted var(--border-strong); }
+  li { display: flex; gap: 1rem; align-items: baseline; position: relative; margin: 0; padding: 0.75rem 0 0.75rem 1.25rem; }
+  li::before { content: ''; position: absolute; left: -6px; top: 1.3rem; width: 6px; height: 6px; background: var(--accent-light); border: 2px solid var(--accent); border-radius: 50%; }
+  time, li span { color: var(--text-muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  li span { margin-left: auto; }
+  li a { color: var(--heading); font-weight: 750; line-height: 1.5; }
+  a:hover { text-decoration: underline; color: var(--accent); }
+  @media (max-width: 670px), (min-width: 821px) and (max-width: 1020px) {
+    li { padding-left: 1rem; gap: 0.75rem; }
+    li span { display: none; }
+  }
+</style>
+<script>
+  const tag = new URLSearchParams(location.search).get('tag');
+  if (tag) {
+    const filter = document.getElementById('filter')!;
+    filter.hidden = false;
+    filter.querySelector('span')!.textContent = '#' + tag;
+    for (const link of document.querySelectorAll<HTMLElement>('[data-tag]')) {
+      if (link.dataset.tag === tag) link.setAttribute('aria-current', 'page');
+    }
+    let total = 0;
+    for (const group of document.querySelectorAll<HTMLDetailsElement>('main details')) {
+      let count = 0;
+      for (const item of group.querySelectorAll<HTMLElement>('[data-tags]')) {
+        item.hidden = !JSON.parse(item.dataset.tags!).includes(tag);
+        if (!item.hidden) count++;
+      }
+      group.hidden = !count;
+      group.querySelector('small')!.textContent = count + ' 篇';
+      total += count;
+    }
+    document.getElementById('count')!.textContent = total + ' 篇文章';
+  }
+</script>

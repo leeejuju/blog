@@ -3,6 +3,7 @@
 
 export const SITE_TITLE = "juju's blog";
 export const SITE_AUTHOR = 'juju';
+export const SITE_EMAIL = 'leejuju4work@gmail.com';
 export const SITE_DESCRIPTION = 'Agent 框架、多智能体系统、LLM 工程实践。';
 
 export const SECTIONS = [
@@ -10,7 +11,7 @@ export const SECTIONS = [
     id: 'framework',
     label: 'Framework',
     title: 'Agent Framework',
-    href: '/',
+    href: '/framework/',
     description: SITE_DESCRIPTION,
   },
   {

@@ -1,5 +1,14 @@
 ---
-import SectionPage from '../layouts/SectionPage.astro';
+import IndexLayout from '../layouts/IndexLayout.astro';
+import Masthead from '../components/Masthead.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPosts } from '../blog';
+
+const posts = await getPosts();
 ---
 
-<SectionPage section="framework" />
+<IndexLayout title={SITE_TITLE} description={SITE_DESCRIPTION} posts={posts}>
+  <Masthead posts={posts}/>
+  <PostList posts={posts.slice(0, 8)}/>
+</IndexLayout>
