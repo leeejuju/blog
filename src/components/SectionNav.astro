@@ -9,7 +9,7 @@ interface Props {
   posts: Post[];
 }
 const { active, posts } = Astro.props;
-const colors = ['#a8c8a0', '#f0cb7d', '#a4c9dc', '#e6ac90', '#c2b5da', '#e0c9a6', '#9cc8bb'];
+const colors = ['#99bffc', '#a9dacf', '#c6b4f8', '#f7b3c7', '#91d7ed', '#ffbe9e', '#a4d3af', '#b3baf9'];
 ---
 
 <nav class="section-nav panel" aria-label="文章分类">
@@ -18,7 +18,7 @@ const colors = ['#a8c8a0', '#f0cb7d', '#a4c9dc', '#e6ac90', '#c2b5da', '#e0c9a6'
     {SECTIONS.map((section, i) => (
       <li>
         <a href={section.href} aria-current={section.id === active ? 'page' : undefined}>
-          <Folder size={17} fill={colors[i]} color="var(--heading)" stroke-width={1.75}/>
+          <Folder size={17} fill={colors[i % colors.length]} color="var(--heading)" stroke-width={1.75}/>
           <span>{section.id === 'eval' ? 'Evaluation' : section.label}</span>
           <span class="count">{posts.filter(p => p.data.section?.toLowerCase() === section.id).length}</span>
         </a>

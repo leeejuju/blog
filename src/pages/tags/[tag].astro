@@ -1,0 +1,23 @@
+---
+import { getPosts, getTags, tagSlug } from '../../blog';
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import IndexLayout from '../../layouts/IndexLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return getTags(posts).map(([tag]) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+const posts = await getPosts();
+const matches = posts.filter(post => post.data.categories.includes(tag));
+const description = `带有「${tag}」标签的 ${matches.length} 篇文章`;
+---
+
+<IndexLayout title={`#${tag} · ${SITE_TITLE}`} description={description} posts={posts}>
+  <PostList heading={`#${tag}`} description={description} posts={matches} />
+</IndexLayout>

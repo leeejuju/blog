@@ -7,8 +7,15 @@ export function sectionFor(post: Post) {
   return SECTIONS.find((section) => section.id === post.data.section?.toLowerCase());
 }
 
+// Keep each label in one URL segment, even for tags such as C/C++.
+export function tagSlug(tag: string) {
+  return tag.replace(/[^\p{L}\p{N}_]/gu, char =>
+    char === ' ' ? '-' : '~' + char.codePointAt(0)!.toString(16) + '~',
+  );
+}
+
 export function tagUrl(tag: string) {
-  return '/archive/?tag=' + encodeURIComponent(tag);
+  return '/tags/' + encodeURIComponent(tagSlug(tag)) + '/';
 }
 
 export async function getPosts() {

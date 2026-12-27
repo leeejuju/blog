@@ -27,6 +27,7 @@ body:
         - Evaluation & Observability
         - Infra
         - Agent Concepts
+        - Agent FS & Sandbox
     validations:
       required: true
   - type: input

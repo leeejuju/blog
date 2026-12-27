@@ -1,5 +1,4 @@
 ---
-import Archive from '@lucide/astro/icons/archive';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import FolderOpen from '@lucide/astro/icons/folder-open';
 import House from '@lucide/astro/icons/house';
@@ -16,11 +15,11 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="header-inner container">
     <a href="/" class="site-title" aria-label={SITE_TITLE + ' 首页'}>
-      <svg viewBox="0 0 48 44" width="43" height="40" fill="none" stroke="#25271f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-        <path d="M2 12Q15 10 24 16Q33 10 46 12V39Q34 37 24 42Q14 37 2 39Z" fill="#709779"/>
-        <path d="M6 8Q17 8 24 14Q31 8 42 8V34Q32 34 24 39Q16 34 6 34Z" fill="#fff5d8"/>
+      <svg viewBox="0 0 48 44" width="43" height="40" fill="none" stroke="var(--heading)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 12Q15 10 24 16Q33 10 46 12V39Q34 37 24 42Q14 37 2 39Z" fill="#9fc2ff"/>
+        <path d="M6 8Q17 8 24 14Q31 8 42 8V34Q32 34 24 39Q16 34 6 34Z" fill="var(--paper)"/>
         <path d="M24 14V38M11 16l7 2M11 22l7 2M11 28l7 2M30 26l7-2M30 31l7-2" stroke-width="1.8"/>
-        <path d="M30 11l6-2v11l-3-1-3 3Z" fill="#f6ce71" stroke-width="1.6"/>
+        <path d="M30 11l6-2v11l-3-1-3 3Z" fill="#ffb395" stroke-width="1.6"/>
         <path d="M24 2v5m-8-3 2 4m14-4-2 4"/>
       </svg>
       {SITE_TITLE}
@@ -37,7 +36,6 @@ const path = Astro.url.pathname;
           ))}
         </div>
       </details>
-      <a href="/archive/" aria-current={path === '/archive/' ? 'page' : undefined}><Archive size={18}/>归档</a>
       <a href="/rss.xml"><Rss size={18}/>RSS</a>
     </nav>
     <div class="tools">
@@ -53,7 +51,7 @@ const path = Astro.url.pathname;
 <style>
   .site-header {
     background: var(--paper);
-    border-bottom: 3px solid var(--outline);
+    border-bottom: 1px solid var(--border);
   }
   .header-inner, .site-title, nav, nav > a, summary, .tools {
     display: flex;
@@ -67,7 +65,7 @@ const path = Astro.url.pathname;
   .site-title {
     gap: 0.65rem;
     font: 900 1.85rem/1.15 var(--font-display);
-    color: var(--accent);
+    color: var(--heading);
     letter-spacing: -0.055em;
   }
   nav {
@@ -88,7 +86,7 @@ const path = Astro.url.pathname;
     content: '';
     position: absolute;
     inset: auto 0 2px;
-    height: 3px;
+    height: 2px;
     background: var(--accent);
     border-radius: 50px;
   }
@@ -107,6 +105,7 @@ const path = Astro.url.pathname;
   .menu-items {
     position: absolute;
     z-index: 10;
+    box-shadow: 0 8px 24px #10182712;
     top: calc(100% + 10px);
     left: -1rem;
     width: min(260px, 100vw - 3rem);

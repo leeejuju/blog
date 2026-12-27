@@ -48,7 +48,7 @@ section: "framework"
 正文内容...
 ```
 
-`.md` 使用普通 Markdown；`.mdx` 额外支持导入并使用组件。`author` 可按文章设置，省略时显示 `juju`。`section` 可选 `framework`、`engineering`、`rag`、`memory`、`eval`、`infra`、`agent-concepts`。
+`.md` 使用普通 Markdown；`.mdx` 额外支持导入并使用组件。`author` 可按文章设置，省略时显示 `juju`。`section` 可选 `framework`、`engineering`、`rag`、`memory`、`eval`、`infra`、`agent-concepts`、`agent-fs-sandbox`。
 
 ## 部署
 

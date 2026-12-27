@@ -53,6 +53,7 @@ async function temporaryDirectory(t) {
 test('preserves images, braces, code, tables and repeated headings in the article body', () => {
   const parsed = parseIssueBody(body.replace(/\n/g, '\r\n'));
   assert.equal(parsed.section, 'framework');
+  assert.equal(parseIssueBody(body.replace('Framework', 'Agent FS & Sandbox')).section, 'agent-fs-sandbox');
   assert.deepEqual(parsed.categories, ['Agent', 'LangChain']);
   assert.equal(parsed.content, body.split('### 正文\n\n')[1].trim());
   assert.deepEqual(parseIssueBody(body.replace('Agent, LangChain，Agent', '_No response_')).categories, []);

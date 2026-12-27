@@ -124,7 +124,7 @@ const currentSection = SECTIONS.find(
   .post-header {
     margin-bottom: 2rem;
     padding-bottom: 1.6rem;
-    border-bottom: 2px solid var(--heading);
+    border-bottom: 1px solid var(--border);
     scroll-margin-top: 2rem;
   }
   .section-link {
@@ -164,9 +164,15 @@ const currentSection = SECTIONS.find(
     font-size: 0.8125rem;
   }
   .post-tag {
-    padding-left: 1rem;
-    border-left: 1px solid var(--border-strong);
+    font-weight: 650;
+    padding: 0.1rem 0.45rem;
+    border-radius: 5px;
+    background: var(--accent-light);
+    color: var(--text);
   }
+  .post-tag:nth-of-type(4n+2) { background: var(--mint); }
+  .post-tag:nth-of-type(4n+3) { background: var(--lilac); }
+  .post-tag:nth-of-type(4n) { background: var(--rose); }
   .hero-image {
     display: block;
     margin-bottom: 2rem;
@@ -218,7 +224,7 @@ const currentSection = SECTIONS.find(
     .post-header { margin-bottom: 1.5rem; }
   }
   @media (max-width: 640px) {
-    .post-main { padding: 1.35rem 1rem; }
+    .post-main { padding: 1.25rem 1rem; }
     h1 { font-size: 1.55rem; }
     .post-description { font-size: 0.96rem; }
     .related-posts ul {

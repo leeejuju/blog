@@ -58,4 +58,11 @@ export const SECTIONS = [
     description:
       'Agent 基础概念与原语：CoT、Function Call、Planning、Tool Use 等。',
   },
+  {
+    id: 'agent-fs-sandbox',
+    label: 'Agent FS & Sandbox',
+    title: 'Agent FS & Sandbox',
+    href: '/agent-fs-sandbox/',
+    description: '跟着一条命令走进 Agent 的工作区，研究文件共享、执行隔离与状态恢复。',
+  },
 ] as const;

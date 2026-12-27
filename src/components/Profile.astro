@@ -7,7 +7,7 @@ import { SITE_AUTHOR, SITE_EMAIL } from '../consts';
 <section class="profile panel">
   <div class="portrait">
     <Image src={avatar} width={360} alt="戴草帽、喝咖啡的 juju 小鸭" loading="eager" />
-    <svg viewBox="0 0 190 135" fill="#f6ce71" stroke="#25271f" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 190 135" fill="#ffda76" stroke="var(--heading)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
       <path d="M26 15q1 12 10 13-9 1-10 13-2-12-11-13 9-1 11-13Z"/>
       <path d="M164 73q1 11 9 12-8 1-9 12-2-11-10-12 8-1 10-12Z"/>
       <path d="M178 60v11m-5-5h10M12 50v8m-4-4h8" stroke="var(--heading)" stroke-linecap="round"/>
@@ -44,9 +44,8 @@ import { SITE_AUTHOR, SITE_EMAIL } from '../consts';
     aspect-ratio: 1;
     object-fit: cover;
     margin: 0 auto;
-    border: 2px solid #25271f;
+    border: 1px solid var(--border);
     border-radius: 50%;
-    box-shadow: 2px 3px #25271f;
   }
   h2 { font: 850 1.95rem/1.15 var(--font-display); letter-spacing: -0.045em; margin: 0.9rem 0 0.45rem; }
   p { font-weight: 650; color: var(--text-muted); font-size: 0.855rem; margin: 0; }
@@ -60,7 +59,5 @@ import { SITE_AUTHOR, SITE_EMAIL } from '../consts';
   .button {
     gap: 0.35rem;
     padding-inline: 0.35rem;
-    background: var(--accent-light);
   }
-  .gmail { background: var(--bg-card); }
 </style>

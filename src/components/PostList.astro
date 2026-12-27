@@ -1,5 +1,4 @@
 ---
-import ArrowRight from '@lucide/astro/icons/arrow-right';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Calendar from '@lucide/astro/icons/calendar-days';
 import Folder from '@lucide/astro/icons/folder';
@@ -23,10 +22,7 @@ const { posts, heading, description } = Astro.props;
         <p>{description}</p>
       </div>
     ) : (
-      <>
-        <h2 class="panel-title"><Newspaper size={22}/>最新文章</h2>
-        <a class="archive-link" href="/archive/">全部归档<ArrowRight size={16}/></a>
-      </>
+      <h2 class="panel-title"><Newspaper size={22}/>最新文章</h2>
     )}
   </header>
   <ul>
@@ -50,12 +46,11 @@ const { posts, heading, description } = Astro.props;
       );
     })}
   </ul>
-  {posts.length === 0 && <p class="empty-state">这里还没有文章。<a href="/archive/">浏览归档</a></p>}
-  {!heading && <footer><a class="button" href="/archive/">查看全部文章<ArrowRight size={16}/></a></footer>}
+  {posts.length === 0 && <p class="empty-state">这里还没有文章。<a href="/">返回首页</a></p>}
 </section>
 <style>
   section { padding-inline: clamp(1.25rem, 2.2vw, 2rem); }
-  header, .title, .meta, .meta span, .archive-link {
+  header, .title, .meta, .meta span {
     display: flex;
     align-items: center;
     gap: 0.45rem;
@@ -63,15 +58,13 @@ const { posts, heading, description } = Astro.props;
   header {
     justify-content: space-between;
     padding: 1.25rem 0 1rem;
-    border-bottom: 2px solid var(--heading);
+    border-bottom: 1px solid var(--border);
   }
   h1 { font: 850 clamp(1.7rem, 2.4vw, 2rem)/1.3 var(--font-display); margin: 0; }
   h2.panel-title { font-size: 1.25rem; }
-  .archive-link { font-size: 0.875rem; font-weight: 750; }
-  .archive-link:hover { text-decoration: underline; }
   ul { padding: 0; margin: 0; list-style: none; }
   li { margin: 0; }
-  li + li, footer { border-top: 1px dashed var(--border-strong); }
+  li + li { border-top: 1px solid var(--border); }
   .post-link { display: block; color: var(--text); padding-block: 1.3rem; }
   .title { justify-content: space-between; align-items: baseline; }
   .title :is(h2, h3) {
@@ -92,7 +85,7 @@ const { posts, heading, description } = Astro.props;
   }
   .meta { flex-wrap: wrap; font-size: 0.835rem; font-weight: 700; gap: 0.4rem 1.1rem; margin-top: 0.8rem; color: var(--text-muted); }
   .meta span + span { color: var(--accent); }
-  footer, .empty-state { padding: 1.5rem 0; text-align: center; }
+  .empty-state { padding: 1.5rem 0; text-align: center; }
   @media (max-width: 640px) {
     section { padding-inline: 1rem; }
     .post-link { padding-block: 1.15rem; }

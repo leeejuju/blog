@@ -28,10 +28,7 @@ const { posts } = Astro.props;
     min-height: 218px;
     padding: 1.8rem 5%;
     background-color: var(--accent-light);
-    background-image:
-      linear-gradient(#3d704b12 1px, transparent 1px),
-      linear-gradient(90deg, #3d704b12 1px, transparent 1px);
-    background-size: 20px 20px;
+    border-color: light-dark(#ccdef9, #364f71);
   }
   h1 {
     font-family: var(--font-display);
@@ -43,7 +40,7 @@ const { posts } = Astro.props;
   }
   p { font-size: clamp(0.875rem, 1.2vw, 1rem); font-weight: 600; margin: 0.6rem 0 1.3rem; }
   span { white-space: nowrap; }
-  button { background: var(--gold); }
+  button { color: var(--accent); border-color: transparent; }
   img {
     position: absolute;
     z-index: -1;

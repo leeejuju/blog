@@ -13,6 +13,7 @@ export const SECTIONS = {
   'Evaluation & Observability': 'eval',
   Infra: 'infra',
   'Agent Concepts': 'agent-concepts',
+  'Agent FS & Sandbox': 'agent-fs-sandbox',
 };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

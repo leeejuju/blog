@@ -2,7 +2,7 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer container">
+<footer class="site-footer">
   <span>© {year} juju</span>
   <div class="credits">
     <span class="motto">NOTHING GREAT SHOULD BE EASY</span>
@@ -12,9 +12,11 @@ const year = new Date().getFullYear();
 </footer>
 <style>
   .site-footer {
-    margin: 3rem auto 0;
+    margin-top: 3rem;
+    background: var(--bg);
+    padding-inline: max(var(--gutter), (100% - var(--site-width)) / 2);
     padding-block: 1.5rem;
-    border-top: 2px solid var(--heading);
+    border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
