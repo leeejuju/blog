@@ -47,8 +47,11 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--dots) 0.8px, transparent 1px);
-  background-size: 12px 12px;
+  /* Leave the bottom of the page clear, even on short category pages. */
+  background-image:
+    linear-gradient(to top, var(--bg) min(100svh, 42%), transparent min(125svh, 66%)),
+    radial-gradient(var(--dots) 0.8px, transparent 1px);
+  background-size: 100% 100%, 12px 12px;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1rem;
