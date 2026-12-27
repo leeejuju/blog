@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 222" fill="none" stroke="#23291f" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
   <defs>
-    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r=".8" fill="#20281e" stroke="none"/>
-      <circle cx="3" cy="3" r=".8" fill="#20281e" stroke="none"/>
-    </pattern>
     <path id="key" d="M0 0h8v4H0z"/>
     <g id="row">
       <use href="#key"/><use href="#key" x="11"/><use href="#key" x="22"/><use href="#key" x="33"/>
@@ -26,7 +22,7 @@
   <path d="M254 118q9-25 44-23-11 25-44 23Z" fill="#65976a"/>
   <path d="M268 78q-10 10-16 24m-14-17 12 30m30-11-24 13" stroke-width="2"/>
   <path d="M228 134h45l-6 38q-1 6-32 4Z" fill="#ed9762"/>
-  <path d="M254 139h19l-6 34-16 2Z" fill="url(#shade)" stroke="none"/>
+  <path d="M254 139h19l-6 34-16 2Z" fill="#cd7548" stroke="none"/>
   <path d="M225 128q23-4 51-1l-1 12q-25 4-48 1Z" fill="#ffb47f"/>
   <path d="M237 132h18" stroke="#ffdfad" stroke-width="2"/>
 
@@ -35,13 +31,12 @@
   <path d="M87 149h97v23H87Z" fill="#e1d4ad"/>
   <path d="M82 28 135 16q5-1 17 0l66 8q10 2 10 13l3 110q0 7-6 10l-43 13-94-14Z" fill="#fff7da"/>
   <path d="m180 41 43-14q5 3 5 11l3 109q0 7-6 10l-43 13Z" fill="#c7bb99"/>
-  <path d="m197 39 29-8 4 99-30 12Z" fill="url(#shade)" stroke="none"/>
+  <path d="m197 39 29-8 4 99-30 12Z" fill="#aba184" stroke="none"/>
   <path d="M81 28q-8 0-9 11l-4 110q0 12 11 13l101 8q10 0 10-11l1-109q0-11-10-12Z" fill="#fff2cd"/>
   <path d="M83 33q-6 0-6 8l-3 107" stroke="#fffefa" stroke-width="4"/>
   <path d="m190 134 40-12m-30-58V49m6 13V47m6 13V45m6 13V43m-19 111v-12m6 10v-12m6 10v-12m6 10v-12m6 10v-12" stroke-width="2.5"/>
   <path d="M90 44l81 8q8 1 8 10l-1 54q0 9-9 9l-80-7q-9-1-9-10l2-56q1-9 8-8Z" fill="#b8ac8e" stroke-width="2.3"/>
   <path d="M96 51q35 1 67 7 7 2 8 10 2 18-1 40-1 8-9 9l-64-5q-10-1-10-10-1-22 2-43 1-6 7-8Z" fill="#253b31"/>
-  <path d="M96 51q35 1 67 7 7 2 8 10 2 18-1 40-1 8-9 9l-64-5q-10-1-10-10-1-22 2-43 1-6 7-8Z" fill="url(#shade)"/>
   <path d="M93 69q1-11 6-11l18 1m6 1h4" stroke="#8da68a" stroke-width="2.5"/>
   <g transform="translate(108 70) rotate(5)" stroke="none" fill="#d7f7bb">
     <rect x="4" width="7" height="14" rx="3.5"/><rect x="34" width="7" height="14" rx="3.5"/>

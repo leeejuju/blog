@@ -15,7 +15,6 @@
   --lilac: light-dark(#efebff, #383054);
   --rose: light-dark(#ffeaf1, #492d3e);
   --sky: light-dark(#def4fc, #203d4a);
-  --dots: light-dark(#c6d2e5, #303640);
   --selection: light-dark(#d6e7fa, #385476);
   --border: light-dark(#e4e7eb, #32373f);
   --border-strong: light-dark(#cdd3dc, #505a67);
@@ -47,11 +46,6 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  /* Leave the bottom of the page clear, even on short category pages. */
-  background-image:
-    linear-gradient(to top, var(--bg) min(100svh, 42%), transparent min(125svh, 66%)),
-    radial-gradient(var(--dots) 0.8px, transparent 1px);
-  background-size: 100% 100%, 12px 12px;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1rem;
