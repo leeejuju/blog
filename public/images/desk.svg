@@ -11,16 +11,13 @@
     </g>
   </defs>
 
-  <!-- Printed sparkles, ground and cast shadows -->
+  <!-- Printed sparkles -->
   <g fill="#ffd468" stroke-width="2.5">
     <path d="M48 33q2 16 14 17-12 2-14 18-2-16-14-18 12-1 14-17Z"/>
     <path d="M259 11q2 14 13 16-11 1-13 15-2-14-13-15 11-2 13-16Z"/>
     <path d="M291 129q1 10 8 11-7 1-8 11-1-10-8-11 7-1 8-11Z"/>
   </g>
   <path d="M17 84h12m-6-6v12M224 10l4-6m3 16 11-5M74 13l4 7m-16 3 7 4M277 52h9m-4-5v10" stroke-width="2.6"/>
-  <path d="M15 177h288m-295 0h1m276 10h-34m-17 6h-11M37 187h26"/>
-  <path d="M29 180q-8-10 107-20 123-5 144 17l-81 12 9 11-100 7Z" fill="#23291f" stroke="none"/>
-  <path d="M15 178h284l-64 9-14 12-48 15-111-11 12-13Z" fill="url(#shade)" stroke="none"/>
 
   <!-- Potted plant -->
   <path d="M249 141q-3-50 18-68m-18 50q7-17 31-24m-30 11-16-38"/>

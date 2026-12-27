@@ -1,14 +1,14 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const colors = ['#96b8fa', '#87d2bd', '#c3a6f5', '#f9aeca', '#91d7ed'];
+const colors = ['#548bfa', '#31b99c', '#a379ed', '#ef739e', '#32b7e3', '#f7b343'];
 const active = new Set<HTMLCanvasElement>();
 const duration = 770;
 const storageKey = 'juju-click-pixels';
 
 function createBurst(x: number, y: number) {
-  const pixels = Array.from({ length: 14 }, (_, i) => ({
+  const pixels = Array.from({ length: 18 }, (_, i) => ({
     vx: (i % 2 ? 1 : -1) * (15 + Math.random() * 130),
     vy: Math.random() * 245 - 220,
-    size: 3 + Math.floor(Math.random() * 5),
+    size: 4 + Math.floor(Math.random() * 5),
     color: colors[i % colors.length],
     lifetime: duration - Math.random() * 190,
   }));
@@ -69,7 +69,8 @@ document.addEventListener('click', event => {
   pending = undefined;
   if (event.button !== 0 || event.detail === 0 || reducedMotion.matches) return;
   const target = event.target;
-  if (!(target instanceof Element) || !target.closest('a, button, summary')) return;
+  if (!(target instanceof Element) || target.closest('input, textarea, select, [contenteditable]')) return;
+  if (window.getSelection()?.isCollapsed === false) return;
 
   const burst = createBurst(event.clientX, event.clientY);
   scatter(burst);
